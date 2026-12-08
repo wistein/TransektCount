@@ -18,7 +18,7 @@
 
      English strings
 
-     Last edited 2026-11-03
+     Last edited 2026-11-23
 ************************************************************************************************ -->
 
 <resources>
@@ -84,7 +84,7 @@
     <string name="no_GPSfile">There is no GPX file in Documents/TransektCount!</string>
     <string name="note">Transect Note:</string>
     <string name="rem_sp">Spec. Note:</string>
-    <string name="rem_spec">Species Notes</string>
+    <string name="rem_spec">Species Note</string>
     <string name="reset2basic">Your database has been resetted.</string>
     <string name="resetDBMenu">Reset Data</string>
     <string name="resetFail">Your database could not be resetted!</string>
@@ -99,7 +99,7 @@
     <string name="saveCSV">Exporting the csv-file to Documents/TransektCount</string>
     <string name="saveXLSX">Exporting the XLSX-file to Documents/TransektCount</string>
     <string name="showResultsButton">Show Results</string>
-    <string name="sortModeC">Sorted by code</string>
+    <string name="sortModeC">Sorted by species code</string>
     <string name="sortModeN">Sorted by name</string>
     <string name="sortModeSC">Sorted by section + code</string>
     <string name="sortModeSN">Sorted by section + name</string>
@@ -261,7 +261,7 @@
     <string name="spec_Name">Name</string>
     <string name="spec_NameG">Common Name</string>
 
-    <!-- ListViewSpecies -->
+    <!-- ShowResultsActivity -->
     <string name="txt_e">Egg</string>
     <string name="txt_f">♀</string>
     <string name="txt_l">Larva</string>
@@ -276,9 +276,9 @@
     <string name="countCodeHint">Code</string>
     <string name="countExternalHint">External of Counting Range</string>
     <string name="countExternalSum">Totals for External Species:</string>
-    <string name="countImagofHint">Butterfly ♀</string>
-    <string name="countImagomHint">Butterfly ♂</string>
-    <string name="countImagomfHint">Butterfly ♂|♀</string>
+    <string name="countImagofHint">Imago ♀</string>
+    <string name="countImagomHint">Imago ♂</string>
+    <string name="countImagomfHint">Imago ♂|♀</string>
     <string name="countInternalHint">Internal of Counting Range</string>
     <string name="countInternalSum">Totals for Internal Species:</string>
     <string name="countLarvaHint">Larva</string>

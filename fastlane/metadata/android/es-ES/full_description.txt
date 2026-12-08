@@ -3,8 +3,8 @@ TransektCount permite el recuento específico por especies de mariposas en cada 
 Novedades de la versión 5.1.7:
 - Mejoras en el código.
 - Corregido: La opción «Mostrar resultados» ya no muestra resultados incorrectos cuando se selecciona «Ordenar por nombre».
-- Corrección del diseño de archivos XLSX: En las filas con fondo gris, el color gris no se extendía hasta la última columna en algunos modos de ordenación.
-- Corregido: Los cambios en la configuración «Indicar sección de transecto por GPS» surten efecto inmediatamente; ya no es necesario reiniciar la aplicación.
+- Corregido y mejoras de diseño de las tablas XLSX: en las filas con fondo gris, el color gris no se extendía hasta la última columna en algunos modos de ordenación.
+- Corregido: Los cambios realizados en la configuración «Indicar sección de transecto por GPS» surten efecto inmediatamente; ya no es necesario reiniciar la aplicación.
 - Corregido: La opción «Cancelar» de «Eliminar ruta GPS» ahora funciona correctamente.
 - Corregido: Tras importar otra base de datos de transectos que contenga una ruta, el cálculo de la distancia de la nueva ruta ahora es correcto sin necesidad de reiniciar el programa.
 - Corregido: Tras eliminar el rastro, ya no se muestra el mensaje de distancia.
@@ -12,7 +12,7 @@ Novedades de la versión 5.1.7:
 - Se han añadido títulos e iconos a algunos cuadros de diálogo.
 - Se ha rediseñado la gestión de los permisos de ubicación y se han mejorado los cuadros de diálogo correspondientes.
 - Se han mejorado los cuadros de diálogo de gestión de permisos de almacenamiento
-- El nombre del archivo de una BD exportada incluye ahora «Track» si se ha cargado una ruta de transecto.
+- El nombre del archivo de una BD exportada incluye ahora «GPS» si se ha cargado una ruta de transecto.
 - Se ha completado la información sobre la licencia
 - Se ha actualizado el texto de «Ayuda».
 - Documentación actualizada.

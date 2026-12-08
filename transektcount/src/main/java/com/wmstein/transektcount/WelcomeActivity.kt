@@ -16,22 +16,23 @@ package com.wmstein.transektcount
  * limitations under the License.
  ***************************************************************************************************
  *
- * WelcomeActivity provides the starting page with buttons to start
+ * WelcomeActivity provides the starting page with the main menu and buttons for
+ * settings, import/export, info, help and the counting methods.
+ * Therefore it calls SettingsActivity, AdvFileChooser, CSVWrietr, EditMetaActivity,
+ * SelectSectionActivity, ChangeLog, ShowTextDialog and ShowResultsActivity.
  * EditMetaActivity, SelectSectionActivity and ShowResultsActivity.
- * and a menu for the import/export/help/info methods.
- *
- * It uses further LocationService and the PermissionDialogFragments.
+ * It further uses LocationService, SoundService and provides the PermissionHandling.
  *
  * Database handling is mainly controlled in WelcomeActivity as e.g. upgrade
  * to current DB version when importing an older DB file by importDBFile().
  *
- * Parts based on WelcomeActivity.java of BeeCount created by Milo Thurston (knirirr) on 2014-05-05,
- * licensed under the Apache License, Version 2.0.
+ * Parts of the code are based on WelcomeActivity.java of BeeCount created by Milo Thurston (knirirr)
+ * on 2014-05-05, licensed under the Apache License, Version 2.0.
  *
  * Changes and additions for TransektCount by wmstein since 2016-02-18,
  * last edited in Java on 2026-07-18,
  * converted to Kotlin on 2026-07-20,
- * last edited on 2026-11-03.
+ * last edited on 2026-12-05.
  **************************************************************************************************/
 
 import android.Manifest
@@ -153,7 +154,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     private val regexFilename = "[^a-zA-Z_0-9äöüÄÖÜ-]"
     private var transNo = "" // The transect name/No. as shown
     private var transNoForDir = "" // The transect name as part of a filename
-    private var hasTrack = "" // Appends "Track" to filename if applicable
+    private var hasTrack = "" // Appends "_GPS" to filename if applicable
 
 
     // Preferences
@@ -201,7 +202,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         super.onCreate(savedInstanceState)
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "204, onCreate")
+            Log.i(TAG, "205, onCreate")
 
         transektCount = application as TransektCountApplication
 
@@ -306,7 +307,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         database = dbHelper!!.writableDatabase // Make DB upgrade if necessary
         val dbVer = database!!.version // DB version after upgrade
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "309, onCreate, dbVersion: $dbVer")
+            Log.i(TAG, "310, onCreate, dbVersion: $dbVer")
 
         dbHelper!!.close()
 
@@ -417,9 +418,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             }
         }
 
-        /*+*++++++++++++++++++++++++++++++++
-         * Check and ask location permission
-         */
+        // Check and ask location permission
         if (autoSection && isStoragePermGranted()) {
             isLocationPermGranted() // Set fineLocationPermGranted
 
@@ -457,7 +456,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // Request All-Files-Access Permission
     fun requestAllFilesAccessPermission(m: Int) {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "460, requestAllFilesAccessPermission")
+            Log.i(TAG, "459, requestAllFilesAccessPermission")
 
         when (m) {
             1 -> { // Messages for denying export and import
@@ -504,7 +503,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
 
     private fun requestFineLocationPermission() {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "507, requestFineLocationPermission")
+            Log.i(TAG, "506, requestFineLocationPermission")
 
         if (ContextCompat.checkSelfPermission(this,
                 Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED ||
@@ -559,7 +558,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     private fun showLocPermissionDroppedDialog() {
         // Show a dialog explaining that permissions should be given in settings
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "562, DroppedLocationInfoDlg")
+            Log.i(TAG, "561, DroppedLocationInfoDlg")
 
         AlertDialog.Builder(this)
             .setTitle(getString(R.string.dialog_location_dropped_title))
@@ -574,7 +573,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     private fun showLocPermissionDeniedDialog() {
         // Show a dialog explaining how to enable permissions in settings
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "577, LocationDeniedDlg")
+            Log.i(TAG, "576, LocationDeniedDlg")
 
         AlertDialog.Builder(this)
             .setTitle(getString(R.string.dialog_fine_location_title))
@@ -644,7 +643,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         super.onResume()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "647, onResume")
+            Log.i(TAG, "646, onResume")
 
         prefs = getPrefs()
         prefs.registerOnSharedPreferenceChangeListener(this)
@@ -730,7 +729,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 1 -> {
                     // Start location service
                     if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                        Log.i(TAG, "733, locationDispatcher 1")
+                        Log.i(TAG, "732, locationDispatcher 1")
 
                     if (locationService == null) {
                         locationService = LocationService(applicationContext)
@@ -745,7 +744,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 2 -> {
                     // Stop location service on backPressed, when running
                     if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                        Log.i(TAG, "748, location stop 2 by backPressed")
+                        Log.i(TAG, "747, location stop 2 by backPressed")
 
                     if (locationService != null) {
                         stopLocSrv()
@@ -755,7 +754,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 3 -> {
                     // Stop location service by onStop() when app is invisible
                     if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                        Log.i(TAG, "758, location stop 3 by onStop")
+                        Log.i(TAG, "757, location stop 3 by onStop")
 
                     if (locationService != null) {
                         stopLocSrv()
@@ -765,7 +764,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 4 -> {
                     // Stop location service by onStop() when new DB is imported
                     if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                        Log.i(TAG, "768 location stop 4 by DB import")
+                        Log.i(TAG, "767 location stop 4 by DB import")
 
                     if (locationService != null) {
                         stopLocSrv()
@@ -993,7 +992,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         // Stop location service when denied in settings with alert sound first
         if (!autoSection && locationService != null) {
             if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                Log.i(TAG, "996, location stop by setting")
+                Log.i(TAG, "995, location stop by setting")
 
             locationService!!.stopSoundA()
             stopLocSrv()
@@ -1002,7 +1001,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         // Stop sound service when denied in settings
         if (!buttonSoundPref && soundService != null) {
             if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                Log.i(TAG, "1005, button sound stop by setting")
+                Log.i(TAG, "1004, button sound stop by setting")
 
             stopService(sndIntent)
         }
@@ -1022,7 +1021,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         super.onPause()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "1025, onPause")
+            Log.i(TAG, "1024, onPause")
 
         headDataSource!!.close()
         sectionDataSource!!.close()
@@ -1037,7 +1036,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         super.onStop()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "1040, onStop")
+            Log.i(TAG, "1039, onStop")
 
         baseLayout!!.invalidate()
 
@@ -1058,7 +1057,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             locationDispatcher(3)
 
             if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                Log.i(TAG, "1061, onStop, app not visible, LocationService running: $locServiceOn")
+                Log.i(TAG, "1060, onStop, app not visible, LocationService running: $locServiceOn")
 
             finishAndRemoveTask() // In combination with System.exit(0) in onDestroy() closes app completely
         }
@@ -1068,17 +1067,14 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         super.onDestroy()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "1071, onDestroy")
+            Log.i(TAG, "1070, onDestroy")
 
         exitProcess(0)
     }
 
     // Begin of button functions
     // Start SelectSectionActivity (by button)
-    fun selectSection(view: View?) {
-        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "1080, selectSection, View: $view")
-
+    fun selectSection(view: View?) { // view is necessary but unused here
         selSect()
     }
 
@@ -1107,10 +1103,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     }
 
     // Start EditMetaActivity (by button)
-    fun editMeta(view: View?) {
-        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "1112, showResults, View: $view")
-
+    fun editMeta(view: View?) { // view is necessary but unused here
         startActivity(
             Intent(this, EditMetaActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
@@ -1118,10 +1111,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     }
 
     // Start ShowResultsActivity (by button)
-    fun showResults(view: View?) {
-        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "1123, showResults, View: $view")
-
+    fun showResults(view: View?) { // view is necessary but unused here
         msg = getString(R.string.wait)
         Toast.makeText(
             this,
@@ -1148,10 +1138,10 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
      * The next four function groups below are for importing data files.
      * They've been put here because no database should be left open at this point.
      */
-    // Import the basic DB
+    // Choose and import a TransektCount Basic DB file
     private fun importBasisDb() {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "1154, importBasicDBFile")
+            Log.i(TAG, "1144, importBasicDBFile")
 
         val fileExtension = ".db"
         fileNameStart = "transektcount0"
@@ -1165,7 +1155,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     }
     // End of part 1 of importBasisDb()
 
-    // Choose a transektcount db-file to load and set it to transektcount.db
+    // Choose and import a TransektCount DB file
     private fun importDBFile() {
         val fileExtension = ".db"
         fileNameStart = "transektcount_"
@@ -1353,7 +1343,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 builder.show()
             }
         }
-    // End of part2 of import of DB files
+    // End of part2 of importing a DB file
 
     // Select and import a species list (also from TourCount file species_YYYY-MM-DD_hhmmss.csv)
     private fun importSpeciesList() {
@@ -1558,8 +1548,9 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     }
     // End of importSpeciesList()
 
-    /************************************************************************************************
-     * Select and import gpx-file to store track coordinates into the TRACK_TABLE of transektcount.db
+    /***********************************************************************************************
+     * Select and import a transektcount_xyz.gpx file to store track coordinates into the
+     * TRACK_TABLE of the internal transektcount.db
      */
     private fun importGPS() {
         if (transectHasTrack) deleteGPS()
@@ -1623,7 +1614,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                             fileIS.close()
                         } catch (e: IOException) {
                             if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                                Log.e(TAG,"1626, decodeGPX, Problem converting Stream to String: $e")
+                                Log.e(TAG,"1617, decodeGPX, Problem converting Stream to String: $e")
                         }
 
                         val gpxString = gpxSB.toString()
@@ -1649,7 +1640,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                         // Get number of sections and compare with number of tracks
                         val numSect = sectionDataSource!!.numEntries
                         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                            Log.i(TAG, ("1652, decodeGPX, numSect: $numSect, numTrk: $numTrk"))
+                            Log.i(TAG, ("1643, decodeGPX, numSect: $numSect, numTrk: $numTrk"))
 
                         if (numSect != numTrk) {
                             msg = getString(R.string.track_err)
@@ -1724,7 +1715,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 // add offset = length of "</trkseg>" = 9
                 gpxTrkString = gpxString.substring(trkStart, trkEnd + 9)
                 if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                    Log.i(TAG, "1727, decodeGPX, gpxTrkString: $gpxTrkString")
+                    Log.i(TAG, "1718, decodeGPX, gpxTrkString: $gpxTrkString")
 
                 // Set track name from section name
                 // Record of transect section for trkseg
@@ -1751,7 +1742,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                         val tLon = gpxTrkString.substring(strStart, strEnd)
 
                         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                            Log.i(TAG, "1754, decodeGPX, sectionNameGPS: "
+                            Log.i(TAG, "1745, decodeGPX, sectionNameGPS: "
                                     + sectionNameGPS + ", " + tLat + ", " + tLon)
 
                         trackDataSource!!.createTrackTp(sectionNameGPS, tLat, tLon)
@@ -1776,7 +1767,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             } while (gpxString.contains("<trkseg>"))
 
             if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                Log.i(TAG, "1779, decodeGPX, gpxString finished: $gpxString")
+                Log.i(TAG, "1770, decodeGPX, gpxString finished: $gpxString")
         }
 
         transectHasTrack = true
@@ -1889,12 +1880,12 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             if (dataLanguage.isEmpty()) dataLanguage = "--"
 
             if (transectHasTrack)
-                hasTrack = "_Track"
+                hasTrack = "_GPS"
 
             outFile = if (transNoForDir == "")
                 File(path, "/transektcount0_$dataLanguage$hasTrack.db")
             else
-                File(path, "/transektcount0_" + dataLanguage + "_" + transNoForDir + hasTrack + ".db")
+                File(path, "/transektcount0_$dataLanguage" + "_$transNoForDir$hasTrack.db")
         }
 
         // Check if we can write the media
@@ -1994,19 +1985,19 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         if (dataLanguage.isEmpty()) dataLanguage = "--"
 
         if (transectHasTrack)
-            hasTrack = "_Track"
+            hasTrack = "_GPS"
 
         // outFile -> /storage/emulated/0/Documents/TransektCount/transektcount_Tr-No_yyyyMMdd-HHmm.db
         outFile = if (transNoForDir == "" && dbDate == "")
-            File(path, "/transektcount_" + dataLanguage + "_" + getCurDate() + hasTrack + ".db")
+            File(path, "/transektcount_$dataLanguage" + "_" + getCurDate() + "$hasTrack.db")
         else if (transNoForDir == "")
-            File(path, "/transektcount_" + dataLanguage + "_" + dbDate + hasTrack + ".db")
+            File(path, "/transektcount_$dataLanguage" + "_$dbDate$hasTrack.db")
         else if (dbDate == "")
             File(path,
-                "/transektcount_" + dataLanguage + "_" + transNoForDir + "_" + getCurDate() + hasTrack + ".db")
+                "/transektcount_$dataLanguage" + "_$transNoForDir" + "_" + getCurDate() + "$hasTrack.db")
         else
             File(path,
-                "/transektcount_" + dataLanguage + "_" + transNoForDir + "_" + dbDate + hasTrack + ".db")
+                "/transektcount_$dataLanguage" + "_$transNoForDir" + "_$dbDate$hasTrack.db")
 
         // inFile <- /data/data/com.wmstein.transektcount/databases/transektcount.db
         var inPath = applicationContext.filesDir.path
@@ -2155,15 +2146,15 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
 
         outFile = if (transNoForDir == "" && csvDate == "")
             File(path,
-            tranSect + dataLanguage + "_" + getCurDate() + "_" + sortIdent + ".csv")
+            tranSect + dataLanguage + "_" + getCurDate() + "_$sortIdent.csv")
         else if (transNoForDir == "")
             File(path,
-            tranSect + dataLanguage + "_" + csvDate + "_" + sortIdent + ".csv")
+            tranSect + dataLanguage + "_$csvDate" + "_$sortIdent.csv")
         else if (csvDate == "")
             File(path,
-            tranSect + dataLanguage + "_" + transNoForDir + "_" + getCurDate() + "_" + sortIdent + ".csv")
+            tranSect + dataLanguage + "_$transNoForDir" + "_" + getCurDate() + "_$sortIdent.csv")
         else File(path,
-            tranSect + dataLanguage + "_" + transNoForDir + "_" + csvDate + "_" + sortIdent + ".csv")
+            tranSect + dataLanguage + "_$transNoForDir" + "_$csvDate" + "_$sortIdent.csv")
 
         var section: Section
         var sectIdent: Int
@@ -2211,7 +2202,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             // Get number of different species
             sumSpec = countDataSource!!.diffSpec
 
-            //********************************
+            // *******************************
             // Start creating csv table output
             try {
                 val csvWrite = CSVWriter(FileWriter(outFile))
@@ -2485,7 +2476,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 }
                 csvWrite.writeNext(arrCol1)
 
-                //*****************************************************************************
+                // ****************************************************************************
                 // Build the internal species array according to the sorted species or sections
                 val curCSV: Cursor
                 when (outPref) {
@@ -2774,7 +2765,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 }
                 curCSV.close()
 
-                //**************************
+                // *************************
                 // Empty row before sum area
                 csvWrite.writeNext(arrEmpty)
 
@@ -3008,7 +2999,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 ).show()
 
                 if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                    Log.e(TAG, "3011, csv write external failed")
+                    Log.e(TAG, "3002, csv write external failed")
             }
             dbHelper!!.close()
         }
@@ -3016,7 +3007,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // End of exportDb2CSV()
 
     /***********************************************************************************************
-     * // Exports DB contents as Transekt_dL_TransNo_yyyyMMdd_HHmm.xlsx to
+     * // Exports DB contents as Transekt_dL_TransNo_yyyyMMdd_HHmm_sc.xlsx to
      * // Documents/TransektCount/ with purged data set.
      * // Spreadsheet programs can directly load this formatted xlsx file
      */
@@ -3029,9 +3020,9 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         ).show()
 
         val inspectName: String
-        val kw: String // kw = calendar week (String)
+        var kw = "-" // kw = calendar week (String)
 
-        // Open Meta table for meta info
+        // Get metadata from DB
         meta = metaDataSource!!.meta
         val temps: Int = meta!!.temps
         val tempe: Int = meta!!.tempe // temperature at start time and end time
@@ -3068,12 +3059,11 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         else xlsxDateEU
 
         if (startTime != "") {
+            // has only a value when both date and start time are given
             xlsxTime = startTime.substring(0, 2) + startTime.substring(3, 5)
 
             if (hasDate) xlsxDate = "$xlsxDate-$xlsxTime" // yyyymmdd-hhmm
         } else xlsxDate = ""
-        // has only a value when both date and start time are given
-
 
         // outFile -> /storage/emulated/0/Documents/TransektCount/tranSect_DL_transNo_yyyyMMdd_HHmm_si.xlsx
         var path: File = Environment.getExternalStorageDirectory()
@@ -3081,21 +3071,12 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
 
         path.mkdirs() // Just verify path, result ignored
 
-        val tranSect: String?
         val language = Locale.getDefault().toString().substring(0, 2)
 
-        tranSect = when (language) {
-            "de" -> {
-                "/Transekt_"
-            }
-
-            "it" -> {
-                "/Transetto_"
-            }
-
-            else -> {
-                "/Transect_"
-            }
+        val tranSect = when (language) {
+            "de" -> "/Transekt_"
+            "it" -> "/Transetto_"
+        else -> "/Transect_"
         }
 
         val sortIdent: String?
@@ -3123,20 +3104,21 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             }
         }
 
+        // Create xlsx-filename
         dataLanguage = prefs.getString("pref_sel_data_lang", "")!!
         if (dataLanguage.isEmpty()) dataLanguage = "--"
 
         outFile = if (transNoForDir == "" && xlsxDate == "")
             File(path,
-            tranSect + dataLanguage + "_" + getCurDate() + "_" + sortIdent + ".xlsx")
+            tranSect + dataLanguage + "_" + getCurDate() + "_$sortIdent.xlsx")
         else if (transNoForDir == "")
             File(path,
-            tranSect + dataLanguage + "_" + xlsxDate + "_" + sortIdent + ".xlsx")
+            tranSect + dataLanguage + "_$xlsxDate" + "_$sortIdent.xlsx")
         else if (xlsxDate == "")
             File(path,
-            tranSect + dataLanguage + "_" + transNoForDir + "_" + getCurDate() + "_" + sortIdent + ".xlsx")
+            tranSect + dataLanguage + "_$transNoForDir" + "_" + getCurDate() + "_$sortIdent.xlsx")
         else File(path,
-            tranSect + dataLanguage + "_" + transNoForDir + "_" + xlsxDate + "_" + sortIdent + ".xlsx")
+            tranSect + dataLanguage + "_$transNoForDir" + "_$xlsxDate" + "_$sortIdent.xlsx")
 
         val outputStream: FileOutputStream
         try {
@@ -3171,22 +3153,26 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         val yyyy: Int
         val mm: Int
         val dd: Int
-        var kWeek = 0 // calendar week (Int)
+        var kWeek: Int  // calendar week (Int)
 
-        // Prepare the fastexcel sheet
-        val wb = Workbook(outputStream, "TransektCount", "1.0")
-        wb.properties().setTitle(getString(R.string.results)) //
+        // ********************************************
+        // Prepare the fastexcel Workbook and Worksheet
+        val wb = Workbook(outputStream, "TransektCount", "5.17")
+        wb.properties().setTitle(getString(R.string.results))
         wb.setGlobalDefaultFont("Arial", 11.0)
 
+        // Prepare the fastexcel Worksheet
         val ws = wb.newWorksheet(getString(R.string.results))
         ws.paperSize(PaperSize.A4_PAPER)
         ws.pageOrientation("landscape")
-        ws.freezePane(0, 6) // Fixed lines when scrolling
-        ws.repeatRows(0, 5) // Fixed lines for printing
+
+        //  The freezePane topRows value is set to the row beneath the metadata
+        ws.freezePane(0, 9) // Fixed (columns 0, lines 9) when scrolling
+        ws.repeatRows(0, 8) // Fixed column 0, lines 8,  for printing
         ws.firstPageNumber(1)
         ws.footer("&P / &N", Position.CENTER)
-        ws.fitToWidth(1.toShort())
-        ws.fitToHeight(0.toShort())
+        ws.fitToWidth(1.toShort())  // Fit to one page wide
+        ws.fitToHeight(0.toShort()) // Fit to unlimited pages tall
 
         // Check if we can write the media
         mExternalStorageWriteable = Environment.MEDIA_MOUNTED == storageState
@@ -3200,36 +3186,8 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             ).show()
         } else {
             // Export purged db as xlsx
-            dbHelper = DbHelper(this)
-            database = dbHelper!!.writableDatabase
-
             // Get number of different species
             sumSpec = countDataSource!!.diffSpec
-
-            //**************************
-            // Start creating xlsx table
-            // Row 0: Headline
-            ws.value(0, 0, getString(R.string.transectnumber))
-            ws.value(0, 1, getString(R.string.inspector))
-            ws.value(0, 2, getString(R.string.date))
-            ws.value(0, 4, getString(R.string.timehead))
-            ws.value(0, 5, getString(R.string.temperature))
-            ws.value(0, 6, getString(R.string.wind))
-            ws.value(0, 7, getString(R.string.clouds))
-            ws.value(0, 9, getString(R.string.kal_w))
-            ws.value(0, 11, getString(R.string.inspection_note))
-            ws.value(0, 15, sortMode)
-
-            ws.range(0, 0, 0, 14).style().fillColor("CCCCCC")
-                .borderStyle(BorderSide.BOTTOM, "thin").fontSize(12).bold().set()
-            ws.range(0, 4, 0, 9).style().horizontalAlignment("center").set()
-            ws.range(0, 11, 0, 14).merge()
-            ws.style(0, 15).horizontalAlignment("right").set()
-
-            when (outPref) {
-                "names", "codes" -> ws.range(0, 15, 0, 16).merge()
-                else -> ws.range(0, 15, 0, 17).merge()
-            }
 
             // Open Head table for head info
             head = headDataSource!!.head
@@ -3238,6 +3196,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             // Calculating the week of the year (ISO 8601)
             val cal = Calendar.getInstance()
 
+            // Get the date components to calculate the week number
             if (date.isNotEmpty()) {
                 if (english) {
                     yyyy = date.substring(0, 4).toInt()
@@ -3252,183 +3211,282 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 // Example: cal.set(2017, 3, 9) -> 09.04.2017
                 cal.set(yyyy, mm - 1, dd)
                 kWeek = cal.get(Calendar.WEEK_OF_YEAR)
+                kw = kWeek.toString()
             }
 
-            // 1. metadata info with
-            //    transect no., inspector name, date, start-time, start-temperature, start-wind,
-            //    clouds, calendar week and inspection note
-            kw = kWeek.toString()
-            ws.value(1, 0, transNo)
-            ws.value(1, 1, inspectName)
-            ws.value(1, 2, date)
-            ws.value(1, 3, getString(R.string.from))
-            ws.value(1, 4, startTime)
-            ws.value(1, 5, temps.toString())
-            ws.value(1, 6, winds.toString())
-            ws.value(1, 7, clouds.toString())
-            ws.value(1, 9, kw)
-            ws.value(1, 11, inspectionNote)
-            ws.style(1, 3).horizontalAlignment("right").set()
-            ws.range(1, 4, 0, 9).style().horizontalAlignment("center").set()
-            ws.range(1, 11, 1, 14).merge()
+            // *****************************
+            // Start creating the xlsx table
+            // Row 0,1 merged and in yellow:
+            // Main headline with transect No., inspector name, calendar week, date and sorting mode
+            ws.value(0, 0, getString(R.string.transectnumber) + ": $transNo")
 
-            // 2. metadata info with
-            //    end-time, end-temperature, end-clouds
-            ws.value(2, 3, getString(R.string.to))
-            ws.value(2, 4, endTime)
-            ws.value(2, 5, tempe.toString())
-            ws.value(2, 6, winde.toString())
-            ws.value(2, 7, cloude.toString())
-            ws.style(2, 3).horizontalAlignment("right").set()
-            ws.range(2, 4, 0, 7).style().horizontalAlignment("center").set()
+            ws.style(0, 0).fontName("Arial").fontSize(14).verticalAlignment("center").bold().set()
 
-            // Headline 1 of species table
+            var cTranE: Int; var cInsp: Int; var cInspE: Int; var cKw: Int;
+            var cK: Int; var cDate: Int; var cSort: Int; var cLast: Int
+            when (outPref) {
+                "names", "codes" -> { // 17 columns without section start time
+                    cTranE = 2
+                    cInsp = 3
+                    cInspE = 7
+                    cKw = 8
+                    cK = 9
+                    cDate = 10
+                    cSort = 11
+                    cLast = 16
+                }
+                else -> { // 18 columns with section start time
+                    cTranE = 3
+                    cInsp = 4
+                    cInspE = 8
+                    cKw = 9
+                    cK = 10
+                    cDate = 11
+                    cSort = 12
+                    cLast = 17
+                }
+            }
+            ws.value(0, cInsp, getString(R.string.inspector) + ": $inspectName")
+            ws.value(0, cKw, getString(R.string.kal_w) + ": $kw")
+            ws.value(0, cDate, date)
+            ws.value(0, cSort, sortMode)
+
+            ws.range(0, 0, 1, cTranE).merge()
+            ws.range(0, cInsp, 1, cInspE).merge()
+            ws.range(0, cKw, 1, cKw).merge()
+            ws.range(0, cK, 1, cK).merge()
+            ws.range(0, cDate, 1, cDate).merge()
+            ws.range(0, cSort, 1, cLast).merge()
+
+            ws.style(0, cInsp).fontName("Arial").fontSize(11).verticalAlignment("center").bold().set()
+            ws.style(0, cKw).horizontalAlignment("center").verticalAlignment("center")
+                .fontName("Arial").fontSize(11).bold().set()
+            ws.style(0, cDate).horizontalAlignment("center").verticalAlignment("center")
+                .fontName("Arial").fontSize(11).bold().set()
+            ws.style(0, cSort).horizontalAlignment("right").fontName("Arial").fontSize(10).set()
+            ws.range(0, 0, 1, cLast).style().fillColor("ffff60").set() // yellow
+            // End of main headline
+
+            // ************************
+            // Row 3: Metadata headline
+            ws.value(3, 1, getString(R.string.timehead))
+            ws.value(3, 2, getString(R.string.temperature))
+            ws.value(3, 3, getString(R.string.wind))
+            ws.value(3, 4, getString(R.string.clouds))
+            ws.value(3, 13, getString(R.string.inspection_note))
+
+            ws.range(3, 0, 3, cLast).style().fillColor("d9fdd9")
+                .borderStyle(BorderSide.BOTTOM, "thin")
+                .fontName("Arial").fontSize(11).bold().set()
+            ws.range(3, 13, 3, cLast).merge()
+            ws.range(3, 1, 3, 4).style().horizontalAlignment("center").set()
+            ws.style(3, 13).horizontalAlignment("right").set()
+
+            // Row 4: 1. Metadata info with
+            //    date, start-time, start-temperature, start-wind, clouds and inspection note
+            ws.value(4, 0, getString(R.string.from))
+            ws.value(4, 1, startTime)
+            ws.value(4, 2, temps.toString())
+            ws.value(4, 3, winds.toString())
+            ws.value(4, 4, clouds.toString())
+            ws.value(4, 13, inspectionNote)
+
+            ws.style(4, 0).horizontalAlignment("right").set()
+            ws.range(4,0,4,13).style().fontName("Arial").fontColor("000000").set()
+            ws.range(4, 1, 4, 4).style().horizontalAlignment("center").set()
+            ws.range(4, 13, 4, cLast).merge()
+            ws.style(4, 13).horizontalAlignment("right").set()
+
+            // 2. Metadata info with
+            //    end-time, end-temperature, end-wind and end-clouds
+            ws.value(5, 0, getString(R.string.to))
+            ws.value(5, 1, endTime)
+            ws.value(5, 2, tempe.toString())
+            ws.value(5, 3, winde.toString())
+            ws.value(5, 4, cloude.toString())
+
+            ws.style(5, 0).horizontalAlignment("right").set() // to:
+            ws.range(5,0,5,4).style().fontName("Arial").fontColor("000000").set()
+            ws.range(5, 1, 5, 4).style().horizontalAlignment("center").set()
+            // End of metadata
+
+            // ***************************
+            // 1. Headline of counts table
             when (outPref) {
                 "names" -> {
-                    ws.value(4, 4, getString(R.string.internal))
-                    ws.value(4, 10, getString(R.string.external))
-                    ws.style(4, 4).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                    ws.style(4, 10).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                    ws.style(4, 16).borderStyle(BorderSide.LEFT, "thin").bold().set()
+                    ws.value(7, 0, getString(R.string.specis))
+                    ws.value(7, 4, getString(R.string.internal))
+                    ws.value(7, 10, getString(R.string.external))
+
+                    ws.range(7, 0, 7 ,2).merge()
+                    ws.style(7, 0).horizontalAlignment("center").bold().set()
+                    ws.range(7, 4, 7 ,9).merge()
+                    ws.range(7, 10, 7 ,15).merge()
+                    ws.range(7, 2, 7, 15).style().horizontalAlignment("center")
+                        .set()
+                    ws.range(7, 0, 8, 16).style().fillColor("d9fdd9")
+                        .set() // bright green
+                    ws.style(7, 3).borderStyle(BorderSide.LEFT, "thin").set()
+                    ws.style(7, 4).borderStyle(BorderSide.LEFT, "thin")
+                        .fontColor("006000").bold().set() // dark green
+                    ws.style(7, 10).borderStyle(BorderSide.LEFT, "thin")
+                        .fontColor("FF0000").bold().set() // red
+                    ws.style(7, 16).borderStyle(BorderSide.LEFT, "thin").bold().set()
                 }
 
                 "codes" -> {
-                    ws.value(4, 4, getString(R.string.internal))
-                    ws.value(4, 10, getString(R.string.external))
-                    ws.style(4, 4).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                    ws.style(4, 10).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                    ws.style(4, 16).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                }
+                    ws.value(7, 0, getString(R.string.specis))
+                    ws.value(7, 4, getString(R.string.internal))
+                    ws.value(7, 10, getString(R.string.external))
 
-                "sections_names" -> {
-                    ws.value(4, 0, getString(R.string.name_sect))
-                    ws.value(4, 2, getString(R.string.specis))
-                    ws.value(4, 5, getString(R.string.internal))
-                    ws.value(4, 11, getString(R.string.external))
-                    ws.style(4, 0).bold().set()
-                    ws.style(4, 2).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                    ws.style(4, 5).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                    ws.style(4, 11).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                    ws.style(4, 17).borderStyle(BorderSide.LEFT, "thin").bold().set()
+                    ws.range(7, 0, 7 ,2).merge()
+                    ws.style(7, 0).horizontalAlignment("center").bold().set()
+                    ws.range(7, 4, 7 ,9).merge()
+                    ws.range(7, 10, 7 ,15).merge()
+                    ws.range(7, 2, 7, 15).style().horizontalAlignment("center")
+                        .set()
+                    ws.range(7, 0, 8, 16).style().fillColor("d9fdd9")
+                        .set()
+                    ws.style(7, 3).borderStyle(BorderSide.LEFT, "thin").set()
+                    ws.style(7, 4).borderStyle(BorderSide.LEFT, "thin")
+                        .fontColor("006000").bold().set()
+                    ws.style(7, 10).borderStyle(BorderSide.LEFT, "thin")
+                        .fontColor("FF0000").bold().set()
+                    ws.style(7, 16).borderStyle(BorderSide.LEFT, "thin").bold().set()
                 }
 
                 else -> {
-                    ws.value(4, 0, getString(R.string.name_sect))
-                    ws.value(4, 2, getString(R.string.specis))
-                    ws.value(4, 5, getString(R.string.internal))
-                    ws.value(4, 11, getString(R.string.external))
-                    ws.style(4, 0).bold().set()
-                    ws.style(4, 2).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                    ws.style(4, 5).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                    ws.style(4, 11).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                    ws.style(4, 17).borderStyle(BorderSide.LEFT, "thin").bold().set()
+                    ws.value(7, 0, getString(R.string.name_sect))
+                    ws.value(7, 2, getString(R.string.specis))
+                    ws.value(7, 5, getString(R.string.internal))
+                    ws.value(7, 11, getString(R.string.external))
+
+                    ws.range(7, 0, 7 ,1).merge()
+                    ws.range(7, 2, 7 ,4).merge()
+                    ws.range(7, 5, 7 ,10).merge()
+                    ws.range(7, 11, 7 ,16).merge()
+                    ws.range(7, 0, 7, 16).style().horizontalAlignment("center")
+                        .set()
+                    ws.range(7, 0, 8, 17).style().fillColor("d9fdd9")
+                        .set()
+                    ws.style(7, 0).bold().set()
+                    ws.style(7, 2).borderStyle(BorderSide.LEFT, "thin").bold().set()
+                    ws.style(7, 5).borderStyle(BorderSide.LEFT, "thin")
+                        .fontColor("006000").bold().set()
+                    ws.style(7, 11).borderStyle(BorderSide.LEFT, "thin")
+                        .fontColor("FF0000").bold().set()
+                    ws.style(7, 17).borderStyle(BorderSide.LEFT, "thin").bold().set()
                 }
             }
 
             val nameSpecG = Utils.nameSpecG(dataLanguage)
 
-            // Headline 2 of species table
+            // 2. Headline of counts table
             when (outPref) {
                 "names" -> {
                     // Species Name, Local Name, Code, Section, Internal Counts, External Counts,
                     //   Spec.-Notes
-                    ws.value(5, 0, getString(R.string.name_spec))
-                    ws.value(5, 1, nameSpecG)
-                    ws.value(5, 2, getString(R.string.code_spec))
-                    ws.value(5, 3, getString(R.string.name_sect))
-                    ws.value(5, 4, getString(R.string.countImagomfHint))
-                    ws.value(5, 5, getString(R.string.countImagomHint))
-                    ws.value(5, 6, getString(R.string.countImagofHint))
-                    ws.value(5, 7, getString(R.string.countPupaHint))
-                    ws.value(5, 8, getString(R.string.countLarvaHint))
-                    ws.value(5, 9, getString(R.string.countOvoHint))
-                    ws.value(5, 10, getString(R.string.countImagomfHint))
-                    ws.value(5, 11, getString(R.string.countImagomHint))
-                    ws.value(5, 12, getString(R.string.countImagofHint))
-                    ws.value(5, 13, getString(R.string.countPupaHint))
-                    ws.value(5, 14, getString(R.string.countLarvaHint))
-                    ws.value(5, 15, getString(R.string.countOvoHint))
-                    ws.value(5, 16, getString(R.string.rem_spec))
+                    ws.value(8, 0, getString(R.string.name_spec))
+                    ws.value(8, 1, nameSpecG)
+                    ws.value(8, 2, getString(R.string.code_spec))
+                    ws.value(8, 3, getString(R.string.name_sect))
+                    ws.value(8, 4, getString(R.string.countImagomfHint))
+                    ws.value(8, 5, getString(R.string.countImagomHint))
+                    ws.value(8, 6, getString(R.string.countImagofHint))
+                    ws.value(8, 7, getString(R.string.countPupaHint))
+                    ws.value(8, 8, getString(R.string.countLarvaHint))
+                    ws.value(8, 9, getString(R.string.countOvoHint))
+                    ws.value(8, 10, getString(R.string.countImagomfHint))
+                    ws.value(8, 11, getString(R.string.countImagomHint))
+                    ws.value(8, 12, getString(R.string.countImagofHint))
+                    ws.value(8, 13, getString(R.string.countPupaHint))
+                    ws.value(8, 14, getString(R.string.countLarvaHint))
+                    ws.value(8, 15, getString(R.string.countOvoHint))
+                    ws.value(8, 16, getString(R.string.rem_spec))
 
-                    ws.range(5, 0, 5, 16).style()
+                    ws.range(8, 0, 8, 16).style()
                         .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
-                    ws.range(5, 2, 5, 15).style()
+                    ws.range(8, 2, 8, 15).style()
                         .horizontalAlignment("center").set()
-                    ws.style(5, 4).borderStyle(BorderSide.LEFT, "thin")
+                    ws.style(8, 3).borderStyle(BorderSide.LEFT, "thin")
+                        .borderStyle(BorderSide.BOTTOM, "thin").set()
+                    ws.style(8, 4).borderStyle(BorderSide.LEFT, "thin")
                         .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
-                    ws.style(5, 10).borderStyle(BorderSide.LEFT, "thin")
+                    ws.style(8, 10).borderStyle(BorderSide.LEFT, "thin")
                         .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
-                    ws.style(5, 16).borderStyle(BorderSide.LEFT, "thin")
+                    ws.style(8, 16).borderStyle(BorderSide.LEFT, "thin")
                         .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
                 }
 
                 "codes" -> {
                     // Species Code, Name, Local Name, Section, Internal Counts, External Counts,
                     //   Spec.-Notes
-                    ws.value(5, 0, getString(R.string.code_spec))
-                    ws.value(5, 1, getString(R.string.name_spec))
-                    ws.value(5, 2, nameSpecG)
-                    ws.value(5, 3, getString(R.string.name_sect))
-                    ws.value(5, 4, getString(R.string.countImagomfHint))
-                    ws.value(5, 5, getString(R.string.countImagomHint))
-                    ws.value(5, 6, getString(R.string.countImagofHint))
-                    ws.value(5, 7, getString(R.string.countPupaHint))
-                    ws.value(5, 8, getString(R.string.countLarvaHint))
-                    ws.value(5, 9, getString(R.string.countOvoHint))
-                    ws.value(5, 10, getString(R.string.countImagomfHint))
-                    ws.value(5, 11, getString(R.string.countImagomHint))
-                    ws.value(5, 12, getString(R.string.countImagofHint))
-                    ws.value(5, 13, getString(R.string.countPupaHint))
-                    ws.value(5, 14, getString(R.string.countLarvaHint))
-                    ws.value(5, 15, getString(R.string.countOvoHint))
-                    ws.value(5, 16, getString(R.string.rem_spec))
+                    ws.value(8, 0, getString(R.string.code_spec))
+                    ws.value(8, 1, getString(R.string.name_spec))
+                    ws.value(8, 2, nameSpecG)
+                    ws.value(8, 3, getString(R.string.name_sect))
+                    ws.value(8, 4, getString(R.string.countImagomfHint))
+                    ws.value(8, 5, getString(R.string.countImagomHint))
+                    ws.value(8, 6, getString(R.string.countImagofHint))
+                    ws.value(8, 7, getString(R.string.countPupaHint))
+                    ws.value(8, 8, getString(R.string.countLarvaHint))
+                    ws.value(8, 9, getString(R.string.countOvoHint))
+                    ws.value(8, 10, getString(R.string.countImagomfHint))
+                    ws.value(8, 11, getString(R.string.countImagomHint))
+                    ws.value(8, 12, getString(R.string.countImagofHint))
+                    ws.value(8, 13, getString(R.string.countPupaHint))
+                    ws.value(8, 14, getString(R.string.countLarvaHint))
+                    ws.value(8, 15, getString(R.string.countOvoHint))
+                    ws.value(8, 16, getString(R.string.rem_spec))
 
-                    ws.range(5, 0, 5, 16).style()
+                    ws.range(8, 0, 8, 16).style()
                         .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
-                    ws.style(5, 0).horizontalAlignment("center").set()
-                    ws.range(5, 3, 5, 15).style()
+                    ws.style(8, 2).horizontalAlignment("center").set()
+                    ws.range(8, 3, 8, 15).style()
                         .horizontalAlignment("center").set()
-                    ws.style(5, 4).borderStyle(BorderSide.LEFT, "thin")
+                    ws.style(8, 3).borderStyle(BorderSide.LEFT, "thin")
+                        .borderStyle(BorderSide.BOTTOM, "thin").set()
+                    ws.style(8, 4).borderStyle(BorderSide.LEFT, "thin")
                         .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
-                    ws.style(5, 10).borderStyle(BorderSide.LEFT, "thin")
+                    ws.style(8, 10).borderStyle(BorderSide.LEFT, "thin")
                         .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
-                    ws.style(5, 16).borderStyle(BorderSide.LEFT, "thin")
+                    ws.style(8, 16).borderStyle(BorderSide.LEFT, "thin")
                         .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
                 }
 
                 "sections_names" -> {
                     // Section, Time of 1. Count, Species Name, Local Name, Code, Internal Counts,
                     //   External Counts, Spec.-Notes
-                    ws.value(5, 0, getString(R.string.strName))
-                    ws.value(5, 1, getString(R.string.time_sect))
-                    ws.value(5, 2, getString(R.string.strName))
-                    ws.value(5, 3, nameSpecG)
-                    ws.value(5, 4, getString(R.string.code_spec))
-                    ws.value(5, 5, getString(R.string.countImagomfHint))
-                    ws.value(5, 6, getString(R.string.countImagomHint))
-                    ws.value(5, 7, getString(R.string.countImagofHint))
-                    ws.value(5, 8, getString(R.string.countPupaHint))
-                    ws.value(5, 9, getString(R.string.countLarvaHint))
-                    ws.value(5, 10, getString(R.string.countOvoHint))
-                    ws.value(5, 11, getString(R.string.countImagomfHint))
-                    ws.value(5, 12, getString(R.string.countImagomHint))
-                    ws.value(5, 13, getString(R.string.countImagofHint))
-                    ws.value(5, 14, getString(R.string.countPupaHint))
-                    ws.value(5, 15, getString(R.string.countLarvaHint))
-                    ws.value(5, 16, getString(R.string.countOvoHint))
-                    ws.value(5, 17, getString(R.string.rem_spec))
+                    ws.value(8, 0, getString(R.string.strName))
+                    ws.value(8, 1, getString(R.string.time_sect))
+                    ws.value(8, 2, getString(R.string.strName))
+                    ws.value(8, 3, nameSpecG)
+                    ws.value(8, 4, getString(R.string.code_spec))
+                    ws.value(8, 5, getString(R.string.countImagomfHint))
+                    ws.value(8, 6, getString(R.string.countImagomHint))
+                    ws.value(8, 7, getString(R.string.countImagofHint))
+                    ws.value(8, 8, getString(R.string.countPupaHint))
+                    ws.value(8, 9, getString(R.string.countLarvaHint))
+                    ws.value(8, 10, getString(R.string.countOvoHint))
+                    ws.value(8, 11, getString(R.string.countImagomfHint))
+                    ws.value(8, 12, getString(R.string.countImagomHint))
+                    ws.value(8, 13, getString(R.string.countImagofHint))
+                    ws.value(8, 14, getString(R.string.countPupaHint))
+                    ws.value(8, 15, getString(R.string.countLarvaHint))
+                    ws.value(8, 16, getString(R.string.countOvoHint))
+                    ws.value(8, 17, getString(R.string.rem_spec))
 
-                    ws.range(5, 0, 5, 17).style()
+                    ws.range(8, 0, 8, 17).style()
                         .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
-                    ws.range(5, 4, 5, 16).style()
+                    ws.range(8, 4, 8, 16).style()
                         .horizontalAlignment("center").set()
-                    ws.style(5, 2).borderStyle(BorderSide.LEFT, "thin")
+                    ws.style(8, 2).borderStyle(BorderSide.LEFT, "thin")
                         .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(5, 5).borderStyle(BorderSide.LEFT, "thin")
+                    ws.style(8, 5).borderStyle(BorderSide.LEFT, "thin")
                         .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(5, 11).borderStyle(BorderSide.LEFT, "thin")
+                    ws.style(8, 11).borderStyle(BorderSide.LEFT, "thin")
                         .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(5, 17).borderStyle(BorderSide.LEFT, "thin")
+                    ws.style(8, 17).borderStyle(BorderSide.LEFT, "thin")
                         .borderStyle(BorderSide.BOTTOM, "thin")
                         .horizontalAlignment("left").set()
                 }
@@ -3437,44 +3495,48 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     // section_codes
                     // Section, Time of 1. Count, Code, Species Name, Local Name, Internal Counts,
                     //   External Counts, Spec.-Notes
-                    ws.value(5, 0, getString(R.string.strName))
-                    ws.value(5, 1, getString(R.string.time_sect))
-                    ws.value(5, 2, getString(R.string.code_spec))
-                    ws.value(5, 3, getString(R.string.name_spec))
-                    ws.value(5, 4, nameSpecG)
-                    ws.value(5, 5, getString(R.string.countImagomfHint))
-                    ws.value(5, 6, getString(R.string.countImagomHint))
-                    ws.value(5, 7, getString(R.string.countImagofHint))
-                    ws.value(5, 8, getString(R.string.countPupaHint))
-                    ws.value(5, 9, getString(R.string.countLarvaHint))
-                    ws.value(5, 10, getString(R.string.countOvoHint))
-                    ws.value(5, 11, getString(R.string.countImagomfHint))
-                    ws.value(5, 12, getString(R.string.countImagomHint))
-                    ws.value(5, 13, getString(R.string.countImagofHint))
-                    ws.value(5, 14, getString(R.string.countPupaHint))
-                    ws.value(5, 15, getString(R.string.countLarvaHint))
-                    ws.value(5, 16, getString(R.string.countOvoHint))
-                    ws.value(5, 17, getString(R.string.rem_spec))
+                    ws.value(8, 0, getString(R.string.strName))
+                    ws.value(8, 1, getString(R.string.time_sect))
+                    ws.value(8, 2, getString(R.string.code_spec))
+                    ws.value(8, 3, getString(R.string.name_spec))
+                    ws.value(8, 4, nameSpecG)
+                    ws.value(8, 5, getString(R.string.countImagomfHint))
+                    ws.value(8, 6, getString(R.string.countImagomHint))
+                    ws.value(8, 7, getString(R.string.countImagofHint))
+                    ws.value(8, 8, getString(R.string.countPupaHint))
+                    ws.value(8, 9, getString(R.string.countLarvaHint))
+                    ws.value(8, 10, getString(R.string.countOvoHint))
+                    ws.value(8, 11, getString(R.string.countImagomfHint))
+                    ws.value(8, 12, getString(R.string.countImagomHint))
+                    ws.value(8, 13, getString(R.string.countImagofHint))
+                    ws.value(8, 14, getString(R.string.countPupaHint))
+                    ws.value(8, 15, getString(R.string.countLarvaHint))
+                    ws.value(8, 16, getString(R.string.countOvoHint))
+                    ws.value(8, 17, getString(R.string.rem_spec))
 
-                    ws.range(5, 0, 5, 17).style()
+                    ws.range(8, 0, 8, 17).style()
                         .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
-                    ws.style(5, 2).horizontalAlignment("center").set()
-                    ws.range(5, 5, 5, 17).style()
+                    ws.style(8, 2).horizontalAlignment("center").set() // code
+                    ws.range(8, 5, 8, 16).style()
                         .horizontalAlignment("center").set()
-                    ws.style(5, 2).borderStyle(BorderSide.LEFT, "thin")
+                    ws.style(8, 2).borderStyle(BorderSide.LEFT, "thin")
                         .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(5, 5).borderStyle(BorderSide.LEFT, "thin")
+                    ws.style(8, 5).borderStyle(BorderSide.LEFT, "thin")
                         .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(5, 11).borderStyle(BorderSide.LEFT, "thin")
+                    ws.style(8, 11).borderStyle(BorderSide.LEFT, "thin")
                         .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(5, 17).borderStyle(BorderSide.LEFT, "thin")
+                    ws.style(8, 17).borderStyle(BorderSide.LEFT, "thin")
                         .borderStyle(BorderSide.BOTTOM, "thin")
                         .horizontalAlignment("left").set()
                 }
             }
+            // End of counts table headlines
 
-            //*****************************************************************************
+            // Prepare the counts table
             // Build the internal species array according to the sorted species or sections
+            dbHelper = DbHelper(this)
+            database = dbHelper!!.writableDatabase
+
             val curXLSX: Cursor
             when (outPref) {
                 "names" ->  // Cursor contains list sorted by section and name with all internal count entries > 0
@@ -3571,8 +3633,8 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             val sdf = SimpleDateFormat(timePattern, Locale.getDefault())
             var sectTimeValue: Long
 
-            // Prepare species table data
-            var tableIndex = 6
+            // Prepare counts table data
+            var tableIndex = 9
             curXLSX.moveToFirst()
             while (!curXLSX.isAfterLast) {
                 sectIdent = curXLSX.getInt(1)
@@ -3611,7 +3673,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
 
                 val even = tableIndex % 2 == 0
 
-                // Build the species table with alternating white and gray background
+                // Build the counts table with alternating white and gray background
                 when (outPref) {
                     "names" -> {
                         // Build line in species table for order of species
@@ -3619,6 +3681,9 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                         ws.value(tableIndex, 1, nameLocal)
                         ws.value(tableIndex, 2, code)
                         ws.value(tableIndex, 3, sectName)
+
+                        ws.range(tableIndex, 0, tableIndex, 3).style()
+                            .fontColor("000000").set()
 
                         if (countmf == 0) ws.value(tableIndex, 4, "")
                         else ws.value(tableIndex, 4, countmf)
@@ -3649,7 +3714,10 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                         ws.value(tableIndex, 16, spNotes)
 
                         // Conditional species notes, if "0" -> red
-                        if (spNotes == "0") ws.style(tableIndex, 16).fontColor("FF0000").set()
+                        if (spNotes == "0")
+                            ws.style(tableIndex, 16).fontColor("FF0000").bold().set()
+                        else
+                            ws.style(tableIndex, 16).fontColor("000000").set()
 
                         // Internal counts in green
                         ws.range(tableIndex, 4, tableIndex, 9)
@@ -3664,6 +3732,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                             .style().horizontalAlignment("center").set()
 
                         // Left borders
+                        ws.style(tableIndex, 3).borderStyle(BorderSide.LEFT, "thin").set()
                         ws.style(tableIndex, 4).borderStyle(BorderSide.LEFT, "thin").set()
                         ws.style(tableIndex, 10).borderStyle(BorderSide.LEFT, "thin").set()
                         ws.style(tableIndex, 16).borderStyle(BorderSide.LEFT, "thin").set()
@@ -3675,6 +3744,8 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                         ws.value(tableIndex, 1, nameScifi)
                         ws.value(tableIndex, 2, nameLocal)
                         ws.value(tableIndex, 3, sectName)
+                        ws.range(tableIndex, 0, tableIndex, 3).style()
+                            .fontColor("000000").set()
 
                         if (countmf == 0) ws.value(tableIndex, 4, "")
                         else ws.value(tableIndex, 4, countmf)
@@ -3707,7 +3778,10 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                         ws.style(tableIndex, 0).horizontalAlignment("center").set()
 
                         // Conditional species notes, if "0" -> red
-                        if (spNotes == "0") ws.style(tableIndex, 16).fontColor("FF0000").set()
+                        if (spNotes == "0")
+                            ws.style(tableIndex, 16).fontColor("FF0000").bold().set()
+                        else
+                            ws.style(tableIndex, 16).fontColor("000000").set()
 
                         // Internal counts in green
                         ws.range(tableIndex, 4, tableIndex, 9)
@@ -3722,6 +3796,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                             .style().horizontalAlignment("center").set()
 
                         // Left borders
+                        ws.style(tableIndex, 3).borderStyle(BorderSide.LEFT, "thin").set()
                         ws.style(tableIndex, 4).borderStyle(BorderSide.LEFT, "thin").set()
                         ws.style(tableIndex, 10).borderStyle(BorderSide.LEFT, "thin").set()
                         ws.style(tableIndex, 16).borderStyle(BorderSide.LEFT, "thin").set()
@@ -3734,6 +3809,8 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                         ws.value(tableIndex, 2, nameScifi)
                         ws.value(tableIndex, 3, nameLocal)
                         ws.value(tableIndex, 4, code)
+                        ws.range(tableIndex, 0, tableIndex, 4).style()
+                            .fontColor("000000").set()
 
                         if (countmf == 0) ws.value(tableIndex, 5, "")
                         else ws.value(tableIndex, 5, countmf)
@@ -3764,7 +3841,10 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                         ws.value(tableIndex, 17, spNotes)
 
                         // Conditional species notes, if "0" -> red
-                        if (spNotes == "0") ws.style(tableIndex, 17).fontColor("FF0000").set()
+                        if (spNotes == "0")
+                            ws.style(tableIndex, 17).fontColor("FF0000").bold().set()
+                        else
+                            ws.style(tableIndex, 17).fontColor("000000").set()
 
                         // Internal counts in green
                         ws.range(tableIndex, 5, tableIndex, 10)
@@ -3792,6 +3872,8 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                         ws.value(tableIndex, 2, code)
                         ws.value(tableIndex, 3, nameScifi)
                         ws.value(tableIndex, 4, nameLocal)
+                        ws.range(tableIndex, 0, tableIndex, 4).style()
+                            .fontColor("000000").set()
 
                         if (countmf == 0) ws.value(tableIndex, 5, "")
                         else ws.value(tableIndex, 5, countmf)
@@ -3824,7 +3906,10 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                         ws.style(tableIndex, 2).horizontalAlignment("center").set()
 
                         // Conditional species notes, if "0" -> red
-                        if (spNotes == "0") ws.style(tableIndex, 17).fontColor("FF0000").set()
+                        if (spNotes == "0")
+                            ws.style(tableIndex, 17).fontColor("FF0000").bold().set()
+                        else
+                            ws.style(tableIndex, 17).fontColor("000000").set()
 
                         // Internal counts in green
                         ws.range(tableIndex, 5, tableIndex, 10)
@@ -3873,51 +3958,67 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 curXLSX.moveToNext()
 
                 tableIndex++
+
+                // Flush periodically to save memory
+                if (tableIndex % 50 == 0) ws.flush()
             }
             curXLSX.close()
+            // End of counts table
 
-            tableIndex++ // Empty row
+            // Empty row
+            tableIndex++
 
+            // Prepare the totals table
             totali = summf + summ + sumf + sump + suml + sumo
             totale = summfe + summe + sumfe + sumpe + sumle + sumoe
             total = totali + totale
 
-            // Headline 1 for totals of Internal, External counts
+            // 1. Headline for the totals of Internal, External counts
             when (outPref) {
                 "names" -> {
                     ws.value(tableIndex, 4, getString(R.string.internal))
                     ws.value(tableIndex, 10, getString(R.string.external))
-                    ws.style(tableIndex, 4).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                    ws.style(tableIndex, 10).borderStyle(BorderSide.LEFT, "thin").bold().set()
+                    ws.range(tableIndex, 4, tableIndex ,9).merge()
+                    ws.range(tableIndex, 10, tableIndex ,15).merge()
+                    ws.range(tableIndex, 1, tableIndex + 1, 16).style()
+                        .fillColor("d9fdd9").set()
+                    ws.style(tableIndex, 4).borderStyle(BorderSide.LEFT, "thin")
+                        .fontColor("006000").horizontalAlignment("center").bold().set()
+                    ws.style(tableIndex, 10).borderStyle(BorderSide.LEFT, "thin")
+                        .fontColor("FF0000").horizontalAlignment("center").bold().set()
                     ws.style(tableIndex, 16).borderStyle(BorderSide.LEFT, "thin").bold().set()
                 }
 
                 "codes" -> {
                     ws.value(tableIndex, 4, getString(R.string.internal))
                     ws.value(tableIndex, 10, getString(R.string.external))
-                    ws.style(tableIndex, 4).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                    ws.style(tableIndex, 10).borderStyle(BorderSide.LEFT, "thin").bold().set()
+                    ws.range(tableIndex, 4, tableIndex ,9).merge()
+                    ws.range(tableIndex, 10, tableIndex ,15).merge()
+                    ws.range(tableIndex, 1, tableIndex + 1, 16).style()
+                        .fillColor("d9fdd9").set()
+                    ws.style(tableIndex, 4).borderStyle(BorderSide.LEFT, "thin")
+                        .fontColor("006000").horizontalAlignment("center").bold().set()
+                    ws.style(tableIndex, 10).borderStyle(BorderSide.LEFT, "thin")
+                        .fontColor("FF0000").horizontalAlignment("center").bold().set()
                     ws.style(tableIndex, 16).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                }
-
-                "sections_names" -> {
-                    ws.value(tableIndex, 5, getString(R.string.internal))
-                    ws.value(tableIndex, 11, getString(R.string.external))
-                    ws.style(tableIndex, 5).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                    ws.style(tableIndex, 11).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                    ws.style(tableIndex, 17).borderStyle(BorderSide.LEFT, "thin").bold().set()
                 }
 
                 else -> {
                     ws.value(tableIndex, 5, getString(R.string.internal))
                     ws.value(tableIndex, 11, getString(R.string.external))
-                    ws.style(tableIndex, 5).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                    ws.style(tableIndex, 11).borderStyle(BorderSide.LEFT, "thin").bold().set()
+                    ws.range(tableIndex, 5, tableIndex ,10).merge()
+                    ws.range(tableIndex, 11, tableIndex ,16).merge()
+                    ws.range(tableIndex, 2, tableIndex + 1, 17).style()
+                        .fillColor("d9fdd9").set()
+                    ws.style(tableIndex, 5).borderStyle(BorderSide.LEFT, "thin")
+                        .fontColor("006000").horizontalAlignment("center").bold().set()
+                    ws.style(tableIndex, 11).borderStyle(BorderSide.LEFT, "thin")
+                        .fontColor("FF0000").horizontalAlignment("center").bold().set()
                     ws.style(tableIndex, 17).borderStyle(BorderSide.LEFT, "thin").bold().set()
                 }
             }
 
-            // Headline 2 for totals of Internal, External counts
+            // 2. Headline for the totals of Internal, External counts
             when (outPref) {
                 "names", "codes" -> {
                     ws.value(tableIndex + 1, 1, getString(R.string.sumSpec))
@@ -3976,7 +4077,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 }
             }
 
-            // Write internal total sums
+            // Write totals for internal counts
             when (outPref) {
                 "names", "codes" -> {
                     ws.value(tableIndex + 2, 1, sumSpec)
@@ -4049,7 +4150,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 }
             }
 
-            // Write external total sums
+            // Write totals for external counts
             when (outPref) {
                 "names", "codes" -> {
                     ws.value(tableIndex + 3, 3, getString(R.string.sume))
@@ -4116,7 +4217,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 }
             }
 
-            // Write overall total sum
+            // Write overall totals
             when (outPref) {
                 "names", "codes" -> {
                     ws.value(tableIndex + 4, 3, getString(R.string.sum_total))
@@ -4138,13 +4239,14 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     ws.style(tableIndex + 4, 17).bold().borderStyle(BorderSide.LEFT, "thin").set()
                 }
             }
+            // End of totals table
 
+            // Export the purged db as xlsx
             try {
-                // Export purged db as xlsx
                 wb.finish()
                 outputStream.close()
                 wb.close()
-            } catch (_: Exception) {
+            } catch (_: IOException) {
                 msg = getString(R.string.saveFail)
                 Toast.makeText(
                     this,

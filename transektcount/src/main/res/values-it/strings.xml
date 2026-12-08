@@ -86,7 +86,7 @@
     <string name="saveXLSX">Esporre il file xlsx in Documents/TransektCount</string>
     <string name="showResultsButton">Mostra risultato</string>
     <string name="specsCommonLangMissing">Attenzione! La lingua dei dati locali non è definita nel vecchio elenco. Selezionarla in “Impostazioni”. In caso contrario, verranno utilizzati i nomi delle specie in tedesco.</string>
-    <string name="sortModeC">Ordinati per codice</string>
+    <string name="sortModeC">Ordinati per codice specie</string>
     <string name="sortModeN">Ordinati per nome</string>
     <string name="sortModeSC">Ordinati per sezione + codice</string>
     <string name="sortModeSN">Ordinati per sezione + nome</string>
@@ -247,7 +247,7 @@
     <string name="spec_Name">Nome</string>
     <string name="spec_NameG">Nome comune</string>
 
-    <!-- ListViewSpecies -->
+    <!-- Results -->
     <string name="txt_e">Uovo</string>
     <string name="txt_f">♀</string>
     <string name="txt_l">Bruco</string>

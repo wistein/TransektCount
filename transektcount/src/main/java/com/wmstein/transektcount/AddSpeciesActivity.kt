@@ -26,7 +26,7 @@ package com.wmstein.transektcount
  * Created for TransektCount by wmstein on 2019-04-12,
  * last edited in Java on 2023-05-08,
  * converted to Kotlin on 2023-06-28,
- * last edited on 2026-10-21.
+ * last edited on 2026-11-25.
  **************************************************************************************************/
 
 import android.annotation.SuppressLint
@@ -243,10 +243,7 @@ class AddSpeciesActivity : AppCompatActivity() {
 
     // Get 2 or more characters of species to select by search button
     // Parameter view is necessary for function call
-    fun getAddSearchChars(view: View) {
-        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "248, getAddSearchChars, View: $view")
-
+    fun getAddSearchChars(view: View) { // view is necessary but unused here
         // Read EditText searchAdd from widget_add_hint.xml
         val searchAdd: EditText = findViewById(R.id.searchA)
         searchAdd.findFocus()
@@ -288,7 +285,7 @@ class AddSpeciesActivity : AppCompatActivity() {
         // 2. Build lists of all yet missing species
         val specCodesContainedListSize = specCodesContainedList.size
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "291, specCodesContainedListSize: $specCodesContainedListSize")
+            Log.i(TAG, "288, specCodesContainedListSize: $specCodesContainedListSize")
 
         // Reduce complete arraylists for already contained species
         for (i in 0 until specCodesContainedListSize) {
@@ -442,7 +439,7 @@ class AddSpeciesActivity : AppCompatActivity() {
         super.onPause()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "445, onPause")
+            Log.i(TAG, "442, onPause")
 
         sectionDataSource!!.close()
         countDataSource!!.close()
@@ -461,7 +458,7 @@ class AddSpeciesActivity : AppCompatActivity() {
         super.onStop()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "464, onStop")
+            Log.i(TAG, "461, onStop")
 
 
         addArea = null
@@ -472,7 +469,7 @@ class AddSpeciesActivity : AppCompatActivity() {
         super.onDestroy()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "475, onDestroy")
+            Log.i(TAG, "472, onDestroy")
     }
 
     companion object {

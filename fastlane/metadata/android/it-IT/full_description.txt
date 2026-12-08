@@ -3,8 +3,8 @@ TransektCount supporta il conteggio specifico per specie delle farfalle per ogni
 Novità della versione 5.1.7:
 - Miglioramenti al codice
 - Risolto: l'opzione “Mostra risultati” non visualizza più risultati errati quando è selezionata l'opzione “Ordina per nome”.
-- Correzione relativa al layout XLSX: per le righe con sfondo grigio, in alcune modalità di ordinamento il grigio non si estendeva fino all'ultima colonna
-- Risolto: le modifiche all'impostazione “Rileva sezione di transetto con GPS” hanno effetto immediato; non è più necessario riavviare l'app.
+- Correzione e miglioramenti al layout delle tabelle XLSX: nelle righe con sfondo grigio, in alcune modalità di ordinamento il grigio non si estendeva fino all'ultima colonna
+- Risolto: la modifica dell'impostazione “Indica la sezione del transetto tramite GPS” ha effetto immediato; non è più necessario riavviare l'app.
 - Risolto: l’opzione “Annulla” per “Rimuovi tracciato GPS” ora funziona correttamente
 - Risolto: dopo aver importato un altro database di transetti contenente un tracciato, il calcolo della distanza per il nuovo tracciato è ora corretto senza dover riavviare il programma
 - Risolto: dopo l’eliminazione della traccia, il messaggio relativo alla distanza non viene più visualizzato
@@ -12,7 +12,7 @@ Novità della versione 5.1.7:
 - Alcune finestre di dialogo sono state integrate con titoli e icone
 - Riorganizzazione della gestione delle autorizzazioni relative alla posizione e miglioramento delle relative finestre di dialogo
 - Sono state migliorate le finestre di dialogo relative alla gestione delle autorizzazioni di archiviazione
-- Il nome del file di un database esportato ora contiene la parola “Track” se è caricata una traccia di transetto
+- Il nome del file di un database esportato ora contiene la parola “GPS” se è caricata una traccia di transetto
 - Informazioni sulla licenza completate
 - Testo “Aiuto” aggiornato
 - Documenti aggiornati

@@ -85,7 +85,7 @@
     <string name="saveCSV">Exporter le fichier CSV vers \'Documents/TransektCount\'</string>
     <string name="saveXLSX">Exporter le fichier XLSX vers \'Documents/TransektCount\'</string>
     <string name="showResultsButton">Afficher le résultat</string>
-    <string name="sortModeC">Classés par code</string>
+    <string name="sortModeC">Classés par code d\'espèce</string>
     <string name="sortModeN">Classés par nom</string>
     <string name="sortModeSC">Classés par section + code</string>
     <string name="sortModeSN">Classés par section + nom</string>
@@ -247,7 +247,7 @@
     <string name="spec_Name">Nom</string>
     <string name="spec_NameG">Nom commun</string>
 
-    <!-- ListViewSpecies -->
+    <!-- Results -->
     <string name="txt_e">Œuf</string>
     <string name="txt_f">♀</string>
     <string name="txt_l">Chen.</string>
@@ -262,9 +262,9 @@
     <string name="countCodeHint">Code</string>
     <string name="countExternalHint">Hors zone de comptage</string>
     <string name="countExternalSum">Sommes hors de la zone de comptage :</string>
-    <string name="countImagofHint">Papillon ♀</string>
-    <string name="countImagomHint">Papillon ♂</string>
-    <string name="countImagomfHint">Papillon ♂|♀</string>
+    <string name="countImagofHint">Imago ♀</string>
+    <string name="countImagomHint">Imago ♂</string>
+    <string name="countImagomfHint">Imago ♂|♀</string>
     <string name="countInternalHint">Dans la zone de comptage</string>
     <string name="countInternalSum">Sommes dans la zone de comptage :</string>
     <string name="countLarvaHint">Chenille</string>

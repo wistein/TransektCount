@@ -70,7 +70,7 @@
     <string name="no_GPSfile">¡No hay ningún archivo GPX en Documents/TransektCount!</string>
     <string name="note">Nota transecto:</string>
     <string name="rem_sp">Nota especie:</string>
-    <string name="rem_spec">Notas de la especie</string>
+    <string name="rem_spec">Nota de la especie</string>
     <string name="reset2basic">La base de datos se ha restablecido.</string>
     <string name="resetDBMenu">Restablecer datos</string>
     <string name="resetFail">¡No se ha podido restablecer la base de datos!</string>
@@ -85,7 +85,7 @@
     <string name="saveCSV">Exportar el fichero CSV a Documents/TransektCount.</string>
     <string name="saveXLSX">Exportar el fichero XLSX a Documents/TransektCount.</string>
     <string name="showResultsButton">Mostrar resultado</string>
-    <string name="sortModeC">Ordenado por código</string>
+    <string name="sortModeC">Ordenado por código de especie</string>
     <string name="sortModeN">Ordenado por nombre</string>
     <string name="sortModeSC">Ordenado por sección + código</string>
     <string name="sortModeSN">Ordenado por sección + nombre</string>
@@ -247,7 +247,7 @@
     <string name="spec_Name">Nombre</string>
     <string name="spec_NameG">Nombre común</string>
 
-    <!-- ListViewSpecies -->
+    <!-- Results -->
     <string name="txt_e">Huevo</string>
     <string name="txt_f">♀</string>
     <string name="txt_l">Oruga</string>
@@ -262,9 +262,9 @@
     <string name="countCodeHint">Código</string>
     <string name="countExternalHint">Außerhalb des Zählbereichs</string>
     <string name="countExternalSum">Summen außerhalb des Zählbereichs:</string>
-    <string name="countImagofHint">Mariposa ♀</string>
-    <string name="countImagomHint">Mariposa ♂</string>
-    <string name="countImagomfHint">Mariposa ♂|♀</string>
+    <string name="countImagofHint">Imago ♀</string>
+    <string name="countImagomHint">Imago ♂</string>
+    <string name="countImagomfHint">Imago ♂|♀</string>
     <string name="countInternalHint">Dentro del rango de recuento</string>
     <string name="countInternalSum">Totales dentro del rango de recuento:</string>
     <string name="countLarvaHint">Oruga</string>

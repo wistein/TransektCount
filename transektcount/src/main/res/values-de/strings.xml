@@ -18,7 +18,7 @@
 
      German strings
 
-     Last edited 2026-11-03
+     Last edited 2026-11-27
 ************************************************************************************************ -->
 
 <resources>
@@ -61,7 +61,7 @@
     <string name="importListFail">Die Speziesliste konnte nicht importiert werden!</string>
     <string name="importSpeciesListMenu">Import Speziesliste</string>
     <string name="importTrackFail">GPS Tracks sind geladen. Bitte diese vorher löschen!</string>
-    <string name="inspection_note">Bem. zur Begehung</string>
+    <string name="inspection_note">Bemerkung zur Begehung</string>
     <string name="internal">Intern</string>
     <string name="kal_w">KW</string>
     <string name="name_sect">Abschnitt</string>
@@ -70,7 +70,7 @@
     <string name="no_GPSfile">Keine GPX-Datei in Documents/TransektCount vorhanden!</string>
     <string name="note">Transekt-Bem.:</string>
     <string name="rem_sp">Spez.-Bem.:</string>
-    <string name="rem_spec">Spez.-Bemerkungen</string>
+    <string name="rem_spec">Spez.-Bemerkung</string>
     <string name="reset2basic">Die Datenbank wurde zurückgesetzt.</string>
     <string name="resetDBMenu">Reset Daten</string>
     <string name="resetFail">Die Datenbank konnte nicht zurückgesetzt werden!</string>
@@ -85,7 +85,7 @@
     <string name="saveCSV">Export der csv-Datei nach Documents/TransektCount.</string>
     <string name="saveXLSX">Export der xlsx-Datei nach Documents/TransektCount.</string>
     <string name="showResultsButton">Ergebnis anzeigen</string>
-    <string name="sortModeC">Sortiert nach Code</string>
+    <string name="sortModeC">Sortiert nach Spezies-Code</string>
     <string name="sortModeN">Sortiert nach Name</string>
     <string name="sortModeSC">Sortiert nach Abschnitt + Code</string>
     <string name="sortModeSN">Sortiert nach Abschnitt + Name</string>
@@ -247,7 +247,7 @@
     <string name="spec_Name">Name</string>
     <string name="spec_NameG">Lokaler Name</string>
 
-    <!-- ListViewSpecies -->
+    <!-- Results -->
     <string name="txt_e">Ei</string>
     <string name="txt_f">♀</string>
     <string name="txt_l">Raupe</string>

@@ -24,22 +24,25 @@
      Solution: application attribute android:resizeableActivity="false"
      prohibits multi-window-mode.
 
-     Last edited 2026-10-20
+     Last edited 2026-11-30
 ************************************************************************************************ -->
 
 <manifest
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Permission used for importing data files from the public directory Documents/TransektCount
-         which are provided by an external app or the user (since Android SDK-version 30) -->
+    <!-- Permission used for exporting data files to the public directories
+         Documents/TransektCount and possibly Documents/TourCount
+         which can also be read by an external app or the user (since Android SDK-version 30) -->
     <uses-permission
         android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
         tools:ignore="AllFilesAccessPolicy,ScopedStorage" />
 
     <!-- Permissions needed for location providers -->
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission
+        android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission
+        android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <uses-permission
         android:name="android.permission.ACCESS_BACKGROUND_LOCATION"
         tools:ignore="BackgroundLocationPolicy" />
@@ -47,16 +50,18 @@
         android:name="android.hardware.location.gps"
         android:required="false" />
 
-    <!-- Permission needed for notifications -->
-<!--    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" /> -->
-
     <!-- Permission needed for screen set on/off -->
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission
+        android:name="android.permission.WAKE_LOCK" />
 
     <!-- VIBRATE permission-->
-    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission
+        android:name="android.permission.VIBRATE" />
 
-    <!-- Attribution tags needed for events (ringtone, location) since sdk >= 30 -->
+    <!-- Permission needed for notifications -->
+    <!--    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" /> -->
+
+    <!-- Attribution tags needed for events (ringtone, location) since sdk 30 -->
     <attribution
         android:label="@string/ringSound_attr_label"
         android:tag="ringSound" />
@@ -65,35 +70,20 @@
         android:label="@string/location_attr_label"
         android:tag="locationCheck" />
 
-    <!-- android:largeHeap="true" (has no effect for the SelectSectionActivity problem,
-         described in TransektCount_Userguide.pdf) -->
     <application
         android:name=".TransektCountApplication"
+        android:label="TransektCount"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:appCategory="productivity"
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:requestLegacyExternalStorage="true"
         android:enableOnBackInvokedCallback="true"
-        android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round"
-        android:label="TransektCount"
         android:resizeableActivity="false"
         android:supportsRtl="false"
         android:theme="@style/AppTheme"
         tools:ignore="DataExtractionRules,DiscouragedApi,GoogleAppIndexingWarning,UnusedAttribute">
-
-        <activity
-            android:name="com.wmstein.transektcount.WelcomeActivity"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:configChanges="uiMode"
-            android:launchMode="singleTask"
-            android:persistableMode="persistNever"
-            android:theme="@style/Theme.AppCompat">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
 
         <activity
             android:name="com.wmstein.filechooser.AdvFileChooser"
@@ -107,52 +97,15 @@
         </activity>
 
         <activity
-            android:name="com.wmstein.transektcount.SettingsActivity"
-            android:label="@string/action_settings"
-            android:parentActivityName="com.wmstein.transektcount.WelcomeActivity"
-            android:screenOrientation="portrait"
-            tools:ignore="LockedOrientationActivity">
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value="WelcomeActivity" />
-        </activity>
-
-        <activity
-            android:name="com.wmstein.transektcount.SelectSectionActivity"
-            android:label="@string/title_activity_list_section"
-            android:parentActivityName="com.wmstein.transektcount.WelcomeActivity"
+            android:name="com.wmstein.transektcount.AddSpeciesActivity"
+            android:label="@string/title_activity_add_species"
+            android:parentActivityName="com.wmstein.transektcount.CountingActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat"
             tools:ignore="LockedOrientationActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="WelcomeActivity" />
-        </activity>
-
-        <activity
-            android:name="com.wmstein.transektcount.EditMetaActivity"
-            android:label="@string/title_activity_meta"
-            android:launchMode="singleTop"
-            android:parentActivityName="com.wmstein.transektcount.WelcomeActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat"
-            tools:ignore="LockedOrientationActivity">
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value="WelcomeActivity" />
-        </activity>
-
-        <activity
-            android:name="com.wmstein.transektcount.ShowResultsActivity"
-            android:label="@string/title_activity_list_species"
-            android:launchMode="singleTop"
-            android:parentActivityName="com.wmstein.transektcount.WelcomeActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat"
-            tools:ignore="LockedOrientationActivity">
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value="WelcomeActivity" />
+                android:value="CountingActivity" />
         </activity>
 
         <activity
@@ -182,18 +135,6 @@
         </activity>
 
         <activity
-            android:name="com.wmstein.transektcount.EditSectionListActivity"
-            android:label="@string/title_activity_edit_species_list"
-            android:parentActivityName="com.wmstein.transektcount.CountingActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat"
-            tools:ignore="LockedOrientationActivity">
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value="CountingActivity" />
-        </activity>
-
-        <activity
             android:name="com.wmstein.transektcount.DelSpeciesActivity"
             android:label="@string/title_activity_del_species"
             android:parentActivityName="com.wmstein.transektcount.CountingActivity"
@@ -206,8 +147,21 @@
         </activity>
 
         <activity
-            android:name="com.wmstein.transektcount.AddSpeciesActivity"
-            android:label="@string/title_activity_add_species"
+            android:name="com.wmstein.transektcount.EditMetaActivity"
+            android:label="@string/title_activity_meta"
+            android:launchMode="singleTop"
+            android:parentActivityName="com.wmstein.transektcount.WelcomeActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat"
+            tools:ignore="LockedOrientationActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="WelcomeActivity" />
+        </activity>
+
+        <activity
+            android:name="com.wmstein.transektcount.EditSectionListActivity"
+            android:label="@string/title_activity_edit_species_list"
             android:parentActivityName="com.wmstein.transektcount.CountingActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat"
@@ -218,7 +172,57 @@
         </activity>
 
         <activity
+            android:name="com.wmstein.transektcount.SelectSectionActivity"
+            android:label="@string/title_activity_list_section"
+            android:parentActivityName="com.wmstein.transektcount.WelcomeActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat"
+            tools:ignore="LockedOrientationActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="WelcomeActivity" />
+        </activity>
+
+        <activity
+            android:name="com.wmstein.transektcount.SettingsActivity"
+            android:label="@string/action_settings"
+            android:parentActivityName="com.wmstein.transektcount.WelcomeActivity"
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="WelcomeActivity" />
+        </activity>
+
+        <activity
+            android:name="com.wmstein.transektcount.ShowResultsActivity"
+            android:label="@string/title_activity_list_species"
+            android:launchMode="singleTop"
+            android:parentActivityName="com.wmstein.transektcount.WelcomeActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat"
+            tools:ignore="LockedOrientationActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="WelcomeActivity" />
+        </activity>
+
+        <activity
             android:name="com.wmstein.transektcount.ShowTextDialog">
+        </activity>
+
+        <activity
+            android:name="com.wmstein.transektcount.WelcomeActivity"
+            android:label="@string/app_name"
+            android:configChanges="uiMode"
+            android:launchMode="singleTask"
+            android:persistableMode="persistNever"
+            android:theme="@style/Theme.AppCompat"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
         </activity>
 
         <service android:name="com.wmstein.transektcount.LocationService"

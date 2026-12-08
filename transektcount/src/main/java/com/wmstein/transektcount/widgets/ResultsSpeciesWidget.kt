@@ -21,11 +21,12 @@ package com.wmstein.transektcount.widgets
  * Created by wmstein on 2016-03-15,
  * last edited in Java on 2023-05-09,
  * converted to Kotlin on 2023-08-31,
- * last edited on 2026-10-21.
+ * last edited on 2026-11-25.
  **************************************************************************************************/
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Color
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.widget.ImageView
@@ -86,6 +87,10 @@ class ResultsSpeciesWidget(context: Context, attrs: AttributeSet?) : RelativeLay
         specCountee = findViewById(R.id.specCountee)
     }
 
+    // Set the species counts widget with
+    //   section name, species names (scientific and local), picture,
+    //   species note (if available) and
+    //   internal and external counts for all species categories
     @SuppressLint("SetTextI18n")
     fun setCount(spec: Count, section: Section) {
         txtSectName.text = section.name
@@ -97,15 +102,24 @@ class ResultsSpeciesWidget(context: Context, attrs: AttributeSet?) : RelativeLay
         }
         setPicSpec(spec) // get picSpecies
 
-        if (spec.notes.isNotEmpty()) {
+        val sNote = spec.notes
+        if (sNote.isNotEmpty()) {
             txtSectRem.text = context.getString(R.string.rem_sp)
             txtSectRem.visibility = VISIBLE
-            txtSpecRem.text = spec.notes
+            // check species notes for "0" to set the count red
+            if (sNote == "0") {
+                txtSpecRem.setTextColor(Color.RED)
+                txtSpecRem.textSize = 16F
+            }
+            else
+                txtSpecRem.setTextColor(Color.WHITE)
+            txtSpecRem.text = sNote
             txtSpecRem.visibility = VISIBLE
         } else {
             txtSectRem.visibility = GONE
             txtSpecRem.visibility = GONE
         }
+
         if (spec.count_f1i > 0) specCountf1i.text = spec.count_f1i.toString()
         if (spec.count_f2i > 0) specCountf2i.text = spec.count_f2i.toString()
         if (spec.count_f3i > 0) specCountf3i.text = spec.count_f3i.toString()

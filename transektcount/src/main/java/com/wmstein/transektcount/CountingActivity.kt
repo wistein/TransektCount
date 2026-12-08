@@ -604,10 +604,7 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
     // End of onOptionsItemSelected()
 
     // Edit count options by CountOptionsActivity by button in widget_counting_head2.xml
-    fun editOptions(view: View?) {
-        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "609, editOptions, View: $view")
-
+    fun editOptions(view: View?) { // view is necessary but unused here
         disableProximitySensor()
 
         val intent = Intent(this@CountingActivity, CountOptionsActivity::class.java)
@@ -643,7 +640,7 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
         super.onPause()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG) 
-            Log.i(TAG, "646, onPause")
+            Log.i(TAG, "643, onPause")
 
         disableProximitySensor()
 
@@ -665,7 +662,7 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
         super.onStop()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "668, onStop")
+            Log.i(TAG, "665, onStop")
 
         countScreen!!.invalidate()
 
@@ -679,7 +676,7 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
         super.onDestroy()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG) 
-            Log.i(TAG, "682, onDestroy")
+            Log.i(TAG, "679, onDestroy")
     }
 
     // Spinner listener
@@ -706,13 +703,13 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
                     count = countDataSource!!.getCountById(iid)
                     countingScreen(count!!)
                     if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG) 
-                        Log.i(TAG, ("709, SpinnerListener, count id: " + count!!.id
+                        Log.i(TAG, ("706, SpinnerListener, count id: " + count!!.id
                                 + ", code: " + count!!.code + ", name: " + count!!.name))
                 } catch (e: Exception) {
                     // Exception may occur when permissions are changed while activity is paused
                     //  or when spinner is rapidly repeatedly pressed
                     if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                        Log.e(TAG, "715, SpinnerListener, catch: $e"
+                        Log.e(TAG, "712, SpinnerListener, catch: $e"
                     )
                 }
             }
@@ -726,7 +723,7 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
     // Show rest of widgets for counting screen
     private fun countingScreen(count: Count) {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG) 
-            Log.i(TAG, "729, countingScreen")
+            Log.i(TAG, "726, countingScreen")
 
         // 1. Species line is set by CountingHead1Widget in onResume, Spinner
         
@@ -828,7 +825,7 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
         //  no action by 1st click when previous species selected again
         val tempCountId = view.tag.toString().toInt()
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "831, countUpf1i, section ID: $sectionId, count ID: $tempCountId")
+            Log.i(TAG, "828, countUpf1i, section ID: $sectionId, count ID: $tempCountId")
 
         val widget = getCountFromIdI(tempCountId)
         if (widget != null) {
@@ -881,7 +878,7 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
     fun countDownf1i(view: View) {
         val tempCountId = view.tag.toString().toInt()
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG) 
-            Log.i(TAG,"884, countDownf1i, section ID: $sectionId, count ID: $tempCountId")
+            Log.i(TAG,"881, countDownf1i, section ID: $sectionId, count ID: $tempCountId")
 
         val widget = getCountFromIdI(tempCountId)
         if (widget != null) {
@@ -1327,7 +1324,7 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
         val tempCountId = view.tag.toString().toInt()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, ("1330, countUpf1e, section ID: " + sectionId
+            Log.i(TAG, ("1327, countUpf1e, section ID: " + sectionId
                     + ", tempCountId: " + tempCountId))
 
         val widget = getCountFromIdE(tempCountId)
@@ -1375,7 +1372,7 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
         val tempCountId = view.tag.toString().toInt()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG) 
-            Log.i(TAG, ("1378, countDownf1e, section ID: " + sectionId
+            Log.i(TAG, ("1375, countDownf1e, section ID: " + sectionId
                     + ", tempCountId: " + tempCountId))
 
         val widget = getCountFromIdE(tempCountId)
