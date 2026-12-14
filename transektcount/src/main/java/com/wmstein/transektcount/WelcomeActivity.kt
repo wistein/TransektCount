@@ -32,7 +32,7 @@ package com.wmstein.transektcount
  * Changes and additions for TransektCount by wmstein since 2016-02-18,
  * last edited in Java on 2026-07-18,
  * converted to Kotlin on 2026-07-20,
- * last edited on 2026-12-05.
+ * last edited on 2026-12-14.
  **************************************************************************************************/
 
 import android.Manifest
@@ -3221,50 +3221,69 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             ws.value(0, 0, getString(R.string.transectnumber) + ": $transNo")
 
             ws.style(0, 0).fontName("Arial").fontSize(14).verticalAlignment("center").bold().set()
+            
+            val c1o2: Int; val c2o3: Int; val c3o4: Int; val c4o5: Int; val c5o6: Int; val c6o7: Int
+            val c7o8: Int; val c8o9: Int; val c9o10: Int; val c10o11: Int; val c11o12: Int
+            val c12o13: Int; val c13o14: Int; val c14o15: Int; val c15o16: Int; val c16o17: Int
 
-            var cTranE: Int; var cInsp: Int; var cInspE: Int; var cKw: Int;
-            var cK: Int; var cDate: Int; var cSort: Int; var cLast: Int
             when (outPref) {
                 "names", "codes" -> { // 17 columns without section start time
-                    cTranE = 2
-                    cInsp = 3
-                    cInspE = 7
-                    cKw = 8
-                    cK = 9
-                    cDate = 10
-                    cSort = 11
-                    cLast = 16
+                    c1o2 = 1
+                    c2o3 = 2
+                    c3o4 = 3
+                    c4o5 = 4
+                    c5o6 = 5
+                    c6o7 = 6
+                    c7o8 = 7
+                    c8o9 = 8
+                    c9o10 = 9
+                    c10o11 = 10
+                    c11o12 = 11
+                    c12o13 = 12
+                    c13o14 = 13
+                    c14o15 = 14
+                    c15o16 = 15
+                    c16o17 = 16
                 }
                 else -> { // 18 columns with section start time
-                    cTranE = 3
-                    cInsp = 4
-                    cInspE = 8
-                    cKw = 9
-                    cK = 10
-                    cDate = 11
-                    cSort = 12
-                    cLast = 17
+                    // "sections_names", "sections_codes"
+                    c1o2 = 2
+                    c2o3 = 3
+                    c3o4 = 4
+                    c4o5 = 5
+                    c5o6 = 6
+                    c6o7 = 7
+                    c7o8 = 8
+                    c8o9 = 9
+                    c9o10 = 10
+                    c10o11 = 11
+                    c11o12 = 12
+                    c12o13 = 13
+                    c13o14 = 14
+                    c14o15 = 15
+                    c15o16 = 16
+                    c16o17 = 17
                 }
             }
-            ws.value(0, cInsp, getString(R.string.inspector) + ": $inspectName")
-            ws.value(0, cKw, getString(R.string.kal_w) + ": $kw")
-            ws.value(0, cDate, date)
-            ws.value(0, cSort, sortMode)
+            ws.value(0, c3o4, getString(R.string.inspector) + ": $inspectName")
+            ws.value(0, c8o9, getString(R.string.kal_w) + ": $kw")
+            ws.value(0, c10o11, date)
+            ws.value(0, c11o12, sortMode)
 
-            ws.range(0, 0, 1, cTranE).merge()
-            ws.range(0, cInsp, 1, cInspE).merge()
-            ws.range(0, cKw, 1, cKw).merge()
-            ws.range(0, cK, 1, cK).merge()
-            ws.range(0, cDate, 1, cDate).merge()
-            ws.range(0, cSort, 1, cLast).merge()
+            ws.range(0, 0, 1, c2o3).merge()
+            ws.range(0, c3o4, 1, c7o8).merge()
+            ws.range(0, c8o9, 1, c8o9).merge()
+            ws.range(0, c9o10, 1, c9o10).merge()
+            ws.range(0, c10o11, 1, c10o11).merge()
+            ws.range(0, c11o12, 1, c16o17).merge()
 
-            ws.style(0, cInsp).fontName("Arial").fontSize(11).verticalAlignment("center").bold().set()
-            ws.style(0, cKw).horizontalAlignment("center").verticalAlignment("center")
+            ws.style(0, c3o4).fontName("Arial").fontSize(11).verticalAlignment("center").bold().set()
+            ws.style(0, c8o9).horizontalAlignment("center").verticalAlignment("center")
                 .fontName("Arial").fontSize(11).bold().set()
-            ws.style(0, cDate).horizontalAlignment("center").verticalAlignment("center")
+            ws.style(0, c10o11).horizontalAlignment("center").verticalAlignment("center")
                 .fontName("Arial").fontSize(11).bold().set()
-            ws.style(0, cSort).horizontalAlignment("right").fontName("Arial").fontSize(10).set()
-            ws.range(0, 0, 1, cLast).style().fillColor("ffff60").set() // yellow
+            ws.style(0, c11o12).horizontalAlignment("right").fontName("Arial").fontSize(10).set()
+            ws.range(0, 0, 1, c16o17).style().fillColor("ffff60").set() // yellow
             // End of main headline
 
             // ************************
@@ -3275,12 +3294,16 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             ws.value(3, 4, getString(R.string.clouds))
             ws.value(3, 13, getString(R.string.inspection_note))
 
-            ws.range(3, 0, 3, cLast).style().fillColor("d9fdd9")
-                .borderStyle(BorderSide.BOTTOM, "thin")
+            ws.range(3, 0, 3, c16o17).style().fillColor("d9fdd9")
+                .borderStyle(BorderSide.BOTTOM, "medium")
                 .fontName("Arial").fontSize(11).bold().set()
-            ws.range(3, 13, 3, cLast).merge()
+            ws.range(3, 13, 3, c16o17).merge()
             ws.range(3, 1, 3, 4).style().horizontalAlignment("center").set()
             ws.style(3, 13).horizontalAlignment("right").set()
+            ws.style(3, 2).borderStyle(BorderSide.LEFT, "medium")
+                .borderStyle(BorderSide.BOTTOM, "medium").set()
+            ws.style(3, 5).borderStyle(BorderSide.LEFT, "medium")
+                .borderStyle(BorderSide.BOTTOM, "medium").set()
 
             // Row 4: 1. Metadata info with
             //    date, start-time, start-temperature, start-wind, clouds and inspection note
@@ -3294,8 +3317,10 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             ws.style(4, 0).horizontalAlignment("right").set()
             ws.range(4,0,4,13).style().fontName("Arial").fontColor("000000").set()
             ws.range(4, 1, 4, 4).style().horizontalAlignment("center").set()
-            ws.range(4, 13, 4, cLast).merge()
+            ws.range(4, 13, 4, c16o17).merge()
             ws.style(4, 13).horizontalAlignment("right").set()
+            ws.style(4, 2).borderStyle(BorderSide.LEFT, "medium").set()
+            ws.style(4, 5).borderStyle(BorderSide.LEFT, "medium").set()
 
             // 2. Metadata info with
             //    end-time, end-temperature, end-wind and end-clouds
@@ -3308,12 +3333,14 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             ws.style(5, 0).horizontalAlignment("right").set() // to:
             ws.range(5,0,5,4).style().fontName("Arial").fontColor("000000").set()
             ws.range(5, 1, 5, 4).style().horizontalAlignment("center").set()
+            ws.style(5, 2).borderStyle(BorderSide.LEFT, "medium").set()
+            ws.style(5, 5).borderStyle(BorderSide.LEFT, "medium").set()
             // End of metadata
 
             // ***************************
             // 1. Headline of counts table
             when (outPref) {
-                "names" -> {
+                "names", "codes" -> {
                     ws.value(7, 0, getString(R.string.specis))
                     ws.value(7, 4, getString(R.string.internal))
                     ws.value(7, 10, getString(R.string.external))
@@ -3326,33 +3353,12 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                         .set()
                     ws.range(7, 0, 8, 16).style().fillColor("d9fdd9")
                         .set() // bright green
-                    ws.style(7, 3).borderStyle(BorderSide.LEFT, "thin").set()
-                    ws.style(7, 4).borderStyle(BorderSide.LEFT, "thin")
+                    ws.style(7, 3).borderStyle(BorderSide.LEFT, "medium").set()
+                    ws.style(7, 4).borderStyle(BorderSide.LEFT, "medium")
                         .fontColor("006000").bold().set() // dark green
-                    ws.style(7, 10).borderStyle(BorderSide.LEFT, "thin")
+                    ws.style(7, 10).borderStyle(BorderSide.LEFT, "medium")
                         .fontColor("FF0000").bold().set() // red
-                    ws.style(7, 16).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                }
-
-                "codes" -> {
-                    ws.value(7, 0, getString(R.string.specis))
-                    ws.value(7, 4, getString(R.string.internal))
-                    ws.value(7, 10, getString(R.string.external))
-
-                    ws.range(7, 0, 7 ,2).merge()
-                    ws.style(7, 0).horizontalAlignment("center").bold().set()
-                    ws.range(7, 4, 7 ,9).merge()
-                    ws.range(7, 10, 7 ,15).merge()
-                    ws.range(7, 2, 7, 15).style().horizontalAlignment("center")
-                        .set()
-                    ws.range(7, 0, 8, 16).style().fillColor("d9fdd9")
-                        .set()
-                    ws.style(7, 3).borderStyle(BorderSide.LEFT, "thin").set()
-                    ws.style(7, 4).borderStyle(BorderSide.LEFT, "thin")
-                        .fontColor("006000").bold().set()
-                    ws.style(7, 10).borderStyle(BorderSide.LEFT, "thin")
-                        .fontColor("FF0000").bold().set()
-                    ws.style(7, 16).borderStyle(BorderSide.LEFT, "thin").bold().set()
+                    ws.style(7, 16).borderStyle(BorderSide.LEFT, "medium").bold().set()
                 }
 
                 else -> {
@@ -3370,12 +3376,12 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     ws.range(7, 0, 8, 17).style().fillColor("d9fdd9")
                         .set()
                     ws.style(7, 0).bold().set()
-                    ws.style(7, 2).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                    ws.style(7, 5).borderStyle(BorderSide.LEFT, "thin")
+                    ws.style(7, 2).borderStyle(BorderSide.LEFT, "medium").bold().set()
+                    ws.style(7, 5).borderStyle(BorderSide.LEFT, "medium")
                         .fontColor("006000").bold().set()
-                    ws.style(7, 11).borderStyle(BorderSide.LEFT, "thin")
+                    ws.style(7, 11).borderStyle(BorderSide.LEFT, "medium")
                         .fontColor("FF0000").bold().set()
-                    ws.style(7, 17).borderStyle(BorderSide.LEFT, "thin").bold().set()
+                    ws.style(7, 17).borderStyle(BorderSide.LEFT, "medium").bold().set()
                 }
             }
 
@@ -3386,9 +3392,9 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 "names" -> {
                     // Species Name, Local Name, Code, Section, Internal Counts, External Counts,
                     //   Spec.-Notes
-                    ws.value(8, 0, getString(R.string.name_spec))
+                    ws.value(8, 0, getString(R.string.strName))
                     ws.value(8, 1, nameSpecG)
-                    ws.value(8, 2, getString(R.string.code_spec))
+                    ws.value(8, 2, getString(R.string.countCode))
                     ws.value(8, 3, getString(R.string.name_sect))
                     ws.value(8, 4, getString(R.string.countImagomfHint))
                     ws.value(8, 5, getString(R.string.countImagomHint))
@@ -3405,24 +3411,24 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     ws.value(8, 16, getString(R.string.rem_spec))
 
                     ws.range(8, 0, 8, 16).style()
-                        .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
+                        .borderStyle(BorderSide.BOTTOM, "medium").bold().set()
                     ws.range(8, 2, 8, 15).style()
                         .horizontalAlignment("center").set()
-                    ws.style(8, 3).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(8, 4).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
-                    ws.style(8, 10).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
-                    ws.style(8, 16).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
+                    ws.style(8, 3).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").set()
+                    ws.style(8, 4).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").bold().set()
+                    ws.style(8, 10).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").bold().set()
+                    ws.style(8, 16).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").bold().set()
                 }
 
                 "codes" -> {
                     // Species Code, Name, Local Name, Section, Internal Counts, External Counts,
                     //   Spec.-Notes
-                    ws.value(8, 0, getString(R.string.code_spec))
-                    ws.value(8, 1, getString(R.string.name_spec))
+                    ws.value(8, 0, getString(R.string.countCode))
+                    ws.value(8, 1, getString(R.string.strName))
                     ws.value(8, 2, nameSpecG)
                     ws.value(8, 3, getString(R.string.name_sect))
                     ws.value(8, 4, getString(R.string.countImagomfHint))
@@ -3440,18 +3446,18 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     ws.value(8, 16, getString(R.string.rem_spec))
 
                     ws.range(8, 0, 8, 16).style()
-                        .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
+                        .borderStyle(BorderSide.BOTTOM, "medium").bold().set()
                     ws.style(8, 2).horizontalAlignment("center").set()
                     ws.range(8, 3, 8, 15).style()
                         .horizontalAlignment("center").set()
-                    ws.style(8, 3).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(8, 4).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
-                    ws.style(8, 10).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
-                    ws.style(8, 16).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
+                    ws.style(8, 3).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").set()
+                    ws.style(8, 4).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").bold().set()
+                    ws.style(8, 10).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").bold().set()
+                    ws.style(8, 16).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").bold().set()
                 }
 
                 "sections_names" -> {
@@ -3461,7 +3467,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     ws.value(8, 1, getString(R.string.time_sect))
                     ws.value(8, 2, getString(R.string.strName))
                     ws.value(8, 3, nameSpecG)
-                    ws.value(8, 4, getString(R.string.code_spec))
+                    ws.value(8, 4, getString(R.string.countCode))
                     ws.value(8, 5, getString(R.string.countImagomfHint))
                     ws.value(8, 6, getString(R.string.countImagomHint))
                     ws.value(8, 7, getString(R.string.countImagofHint))
@@ -3477,28 +3483,28 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     ws.value(8, 17, getString(R.string.rem_spec))
 
                     ws.range(8, 0, 8, 17).style()
-                        .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
+                        .borderStyle(BorderSide.BOTTOM, "medium").bold().set()
                     ws.range(8, 4, 8, 16).style()
                         .horizontalAlignment("center").set()
-                    ws.style(8, 2).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(8, 5).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(8, 11).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(8, 17).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin")
+                    ws.style(8, 2).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").set()
+                    ws.style(8, 5).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").set()
+                    ws.style(8, 11).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").set()
+                    ws.style(8, 17).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium")
                         .horizontalAlignment("left").set()
                 }
 
                 else -> {
-                    // section_codes
+                    // sections_codes
                     // Section, Time of 1. Count, Code, Species Name, Local Name, Internal Counts,
                     //   External Counts, Spec.-Notes
                     ws.value(8, 0, getString(R.string.strName))
                     ws.value(8, 1, getString(R.string.time_sect))
-                    ws.value(8, 2, getString(R.string.code_spec))
-                    ws.value(8, 3, getString(R.string.name_spec))
+                    ws.value(8, 2, getString(R.string.countCode))
+                    ws.value(8, 3, getString(R.string.strName))
                     ws.value(8, 4, nameSpecG)
                     ws.value(8, 5, getString(R.string.countImagomfHint))
                     ws.value(8, 6, getString(R.string.countImagomHint))
@@ -3515,18 +3521,18 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     ws.value(8, 17, getString(R.string.rem_spec))
 
                     ws.range(8, 0, 8, 17).style()
-                        .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
+                        .borderStyle(BorderSide.BOTTOM, "medium").bold().set()
                     ws.style(8, 2).horizontalAlignment("center").set() // code
                     ws.range(8, 5, 8, 16).style()
                         .horizontalAlignment("center").set()
-                    ws.style(8, 2).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(8, 5).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(8, 11).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(8, 17).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin")
+                    ws.style(8, 2).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").set()
+                    ws.style(8, 5).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").set()
+                    ws.style(8, 11).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").set()
+                    ws.style(8, 17).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium")
                         .horizontalAlignment("left").set()
                 }
             }
@@ -3538,71 +3544,36 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             database = dbHelper!!.writableDatabase
 
             val curXLSX: Cursor
+            val orderParam: String
             when (outPref) {
                 "names" ->  // Cursor contains list sorted by section and name with all internal count entries > 0
                     //   and all empty counts with a "0" in a section's species remark
-                    curXLSX = database!!.rawQuery(
-                        ("select * from " + DbHelper.COUNT_TABLE
-                                + " WHERE ("
-                                + DbHelper.C_NOTES + " = '0' or "
-                                + DbHelper.C_COUNT_F1I + " > 0 or " + DbHelper.C_COUNT_F2I + " > 0 or "
-                                + DbHelper.C_COUNT_F3I + " > 0 or " + DbHelper.C_COUNT_PI + " > 0 or "
-                                + DbHelper.C_COUNT_LI + " > 0 or " + DbHelper.C_COUNT_EI + " > 0 or "
-                                + DbHelper.C_COUNT_F1E + " > 0 or " + DbHelper.C_COUNT_F2E + " > 0 or "
-                                + DbHelper.C_COUNT_F3E + " > 0 or " + DbHelper.C_COUNT_PE + " > 0 or "
-                                + DbHelper.C_COUNT_LE + " > 0 or " + DbHelper.C_COUNT_EE + " > 0)"
-                                + " order by " + DbHelper.C_NAME + ", " + DbHelper.C_SECTION_ID),
-                        null
-                    )
+                    orderParam = DbHelper.C_NAME + ", " + DbHelper.C_SECTION_ID
 
                 "codes" ->  // Cursor contains list sorted by name and section with all internal count entries > 0
                     //   and all empty counts with a "0" in a section's species remark
-                    curXLSX = database!!.rawQuery(
-                        ("select * from " + DbHelper.COUNT_TABLE
-                                + " WHERE ("
-                                + DbHelper.C_NOTES + " = '0' or "
-                                + DbHelper.C_COUNT_F1I + " > 0 or " + DbHelper.C_COUNT_F2I + " > 0 or "
-                                + DbHelper.C_COUNT_F3I + " > 0 or " + DbHelper.C_COUNT_PI + " > 0 or "
-                                + DbHelper.C_COUNT_LI + " > 0 or " + DbHelper.C_COUNT_EI + " > 0 or "
-                                + DbHelper.C_COUNT_F1E + " > 0 or " + DbHelper.C_COUNT_F2E + " > 0 or "
-                                + DbHelper.C_COUNT_F3E + " > 0 or " + DbHelper.C_COUNT_PE + " > 0 or "
-                                + DbHelper.C_COUNT_LE + " > 0 or " + DbHelper.C_COUNT_EE + " > 0)"
-                                + " order by " + DbHelper.C_CODE + ", " + DbHelper.C_SECTION_ID),
-                        null
-                    )
+                    orderParam = DbHelper.C_CODE + ", " + DbHelper.C_SECTION_ID
 
                 "sections_names" ->  // Cursor contains list sorted by name and section with all internal count entries > 0
                     //   and all empty counts with a "0" in a section's species remark
-                    curXLSX = database!!.rawQuery(
-                        ("select * from " + DbHelper.COUNT_TABLE
-                                + " WHERE ("
-                                + DbHelper.C_NOTES + " = '0' or "
-                                + DbHelper.C_COUNT_F1I + " > 0 or " + DbHelper.C_COUNT_F2I + " > 0 or "
-                                + DbHelper.C_COUNT_F3I + " > 0 or " + DbHelper.C_COUNT_PI + " > 0 or "
-                                + DbHelper.C_COUNT_LI + " > 0 or " + DbHelper.C_COUNT_EI + " > 0 or "
-                                + DbHelper.C_COUNT_F1E + " > 0 or " + DbHelper.C_COUNT_F2E + " > 0 or "
-                                + DbHelper.C_COUNT_F3E + " > 0 or " + DbHelper.C_COUNT_PE + " > 0 or "
-                                + DbHelper.C_COUNT_LE + " > 0 or " + DbHelper.C_COUNT_EE + " > 0)"
-                                + " order by " + DbHelper.C_SECTION_ID + ", " + DbHelper.C_NAME),
-                        null
-                    )
+                    orderParam = DbHelper.C_SECTION_ID + ", " + DbHelper.C_NAME
 
                 else ->  // Cursor contains list sorted by name and section with all internal count entries > 0
                     //   and all empty counts with a "0" in a section's species remark
-                    curXLSX = database!!.rawQuery(
-                        ("select * from " + DbHelper.COUNT_TABLE
-                                + " WHERE ("
-                                + DbHelper.C_NOTES + " = '0' or "
-                                + DbHelper.C_COUNT_F1I + " > 0 or " + DbHelper.C_COUNT_F2I + " > 0 or "
-                                + DbHelper.C_COUNT_F3I + " > 0 or " + DbHelper.C_COUNT_PI + " > 0 or "
-                                + DbHelper.C_COUNT_LI + " > 0 or " + DbHelper.C_COUNT_EI + " > 0 or "
-                                + DbHelper.C_COUNT_F1E + " > 0 or " + DbHelper.C_COUNT_F2E + " > 0 or "
-                                + DbHelper.C_COUNT_F3E + " > 0 or " + DbHelper.C_COUNT_PE + " > 0 or "
-                                + DbHelper.C_COUNT_LE + " > 0 or " + DbHelper.C_COUNT_EE + " > 0)"
-                                + " order by " + DbHelper.C_SECTION_ID + ", " + DbHelper.C_CODE),
-                        null
-                    )
+                    orderParam = DbHelper.C_SECTION_ID + ", " + DbHelper.C_CODE
             }
+            curXLSX = database !!. rawQuery (
+                ("select * from " + DbHelper.COUNT_TABLE
+                        + " WHERE ("
+                        + DbHelper.C_NOTES + " = '0' or "
+                        + DbHelper.C_COUNT_F1I + " > 0 or " + DbHelper.C_COUNT_F2I + " > 0 or "
+                        + DbHelper.C_COUNT_F3I + " > 0 or " + DbHelper.C_COUNT_PI + " > 0 or "
+                        + DbHelper.C_COUNT_LI + " > 0 or " + DbHelper.C_COUNT_EI + " > 0 or "
+                        + DbHelper.C_COUNT_F1E + " > 0 or " + DbHelper.C_COUNT_F2E + " > 0 or "
+                        + DbHelper.C_COUNT_F3E + " > 0 or " + DbHelper.C_COUNT_PE + " > 0 or "
+                        + DbHelper.C_COUNT_LE + " > 0 or " + DbHelper.C_COUNT_EE + " > 0)"
+                        + " order by " + orderParam),
+                null)
 
             var code: String  // current species code
             var nameScifi: String  // scientific name
@@ -3732,10 +3703,10 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                             .style().horizontalAlignment("center").set()
 
                         // Left borders
-                        ws.style(tableIndex, 3).borderStyle(BorderSide.LEFT, "thin").set()
-                        ws.style(tableIndex, 4).borderStyle(BorderSide.LEFT, "thin").set()
-                        ws.style(tableIndex, 10).borderStyle(BorderSide.LEFT, "thin").set()
-                        ws.style(tableIndex, 16).borderStyle(BorderSide.LEFT, "thin").set()
+                        ws.style(tableIndex, 3).borderStyle(BorderSide.LEFT, "medium").set()
+                        ws.style(tableIndex, 4).borderStyle(BorderSide.LEFT, "medium").set()
+                        ws.style(tableIndex, 10).borderStyle(BorderSide.LEFT, "medium").set()
+                        ws.style(tableIndex, 16).borderStyle(BorderSide.LEFT, "medium").set()
                     }
 
                     "codes" -> {
@@ -3796,10 +3767,10 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                             .style().horizontalAlignment("center").set()
 
                         // Left borders
-                        ws.style(tableIndex, 3).borderStyle(BorderSide.LEFT, "thin").set()
-                        ws.style(tableIndex, 4).borderStyle(BorderSide.LEFT, "thin").set()
-                        ws.style(tableIndex, 10).borderStyle(BorderSide.LEFT, "thin").set()
-                        ws.style(tableIndex, 16).borderStyle(BorderSide.LEFT, "thin").set()
+                        ws.style(tableIndex, 3).borderStyle(BorderSide.LEFT, "medium").set()
+                        ws.style(tableIndex, 4).borderStyle(BorderSide.LEFT, "medium").set()
+                        ws.style(tableIndex, 10).borderStyle(BorderSide.LEFT, "medium").set()
+                        ws.style(tableIndex, 16).borderStyle(BorderSide.LEFT, "medium").set()
                     }
 
                     "sections_names" -> {
@@ -3859,13 +3830,13 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                             .horizontalAlignment("center").set()
 
                         // Left borders
-                        ws.style(tableIndex, 2).borderStyle(BorderSide.LEFT, "thin").set()
-                        ws.style(tableIndex, 5).borderStyle(BorderSide.LEFT, "thin").set()
-                        ws.style(tableIndex, 11).borderStyle(BorderSide.LEFT, "thin").set()
-                        ws.style(tableIndex, 17).borderStyle(BorderSide.LEFT, "thin").set()
+                        ws.style(tableIndex, 2).borderStyle(BorderSide.LEFT, "medium").set()
+                        ws.style(tableIndex, 5).borderStyle(BorderSide.LEFT, "medium").set()
+                        ws.style(tableIndex, 11).borderStyle(BorderSide.LEFT, "medium").set()
+                        ws.style(tableIndex, 17).borderStyle(BorderSide.LEFT, "medium").set()
                     }
 
-                    else -> { // section_codes
+                    else -> { // sections_codes
                         // Build line in species table for order of species
                         ws.value(tableIndex, 0, sectName2)
                         ws.value(tableIndex, 1, sectTime)
@@ -3924,10 +3895,10 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                             .horizontalAlignment("center").set()
 
                         // Left borders
-                        ws.style(tableIndex, 2).borderStyle(BorderSide.LEFT, "thin").set()
-                        ws.style(tableIndex, 5).borderStyle(BorderSide.LEFT, "thin").set()
-                        ws.style(tableIndex, 11).borderStyle(BorderSide.LEFT, "thin").set()
-                        ws.style(tableIndex, 17).borderStyle(BorderSide.LEFT, "thin").set()
+                        ws.style(tableIndex, 2).borderStyle(BorderSide.LEFT, "medium").set()
+                        ws.style(tableIndex, 5).borderStyle(BorderSide.LEFT, "medium").set()
+                        ws.style(tableIndex, 11).borderStyle(BorderSide.LEFT, "medium").set()
+                        ws.style(tableIndex, 17).borderStyle(BorderSide.LEFT, "medium").set()
                     }
                 }
 
@@ -3966,6 +3937,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             // End of counts table
 
             // Empty row
+            val lineAfterTable = tableIndex
             tableIndex++
 
             // Prepare the totals table
@@ -3974,49 +3946,18 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             total = totali + totale
 
             // 1. Headline for the totals of Internal, External counts
-            when (outPref) {
-                "names" -> {
-                    ws.value(tableIndex, 4, getString(R.string.internal))
-                    ws.value(tableIndex, 10, getString(R.string.external))
-                    ws.range(tableIndex, 4, tableIndex ,9).merge()
-                    ws.range(tableIndex, 10, tableIndex ,15).merge()
-                    ws.range(tableIndex, 1, tableIndex + 1, 16).style()
-                        .fillColor("d9fdd9").set()
-                    ws.style(tableIndex, 4).borderStyle(BorderSide.LEFT, "thin")
-                        .fontColor("006000").horizontalAlignment("center").bold().set()
-                    ws.style(tableIndex, 10).borderStyle(BorderSide.LEFT, "thin")
-                        .fontColor("FF0000").horizontalAlignment("center").bold().set()
-                    ws.style(tableIndex, 16).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                }
-
-                "codes" -> {
-                    ws.value(tableIndex, 4, getString(R.string.internal))
-                    ws.value(tableIndex, 10, getString(R.string.external))
-                    ws.range(tableIndex, 4, tableIndex ,9).merge()
-                    ws.range(tableIndex, 10, tableIndex ,15).merge()
-                    ws.range(tableIndex, 1, tableIndex + 1, 16).style()
-                        .fillColor("d9fdd9").set()
-                    ws.style(tableIndex, 4).borderStyle(BorderSide.LEFT, "thin")
-                        .fontColor("006000").horizontalAlignment("center").bold().set()
-                    ws.style(tableIndex, 10).borderStyle(BorderSide.LEFT, "thin")
-                        .fontColor("FF0000").horizontalAlignment("center").bold().set()
-                    ws.style(tableIndex, 16).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                }
-
-                else -> {
-                    ws.value(tableIndex, 5, getString(R.string.internal))
-                    ws.value(tableIndex, 11, getString(R.string.external))
-                    ws.range(tableIndex, 5, tableIndex ,10).merge()
-                    ws.range(tableIndex, 11, tableIndex ,16).merge()
-                    ws.range(tableIndex, 2, tableIndex + 1, 17).style()
-                        .fillColor("d9fdd9").set()
-                    ws.style(tableIndex, 5).borderStyle(BorderSide.LEFT, "thin")
-                        .fontColor("006000").horizontalAlignment("center").bold().set()
-                    ws.style(tableIndex, 11).borderStyle(BorderSide.LEFT, "thin")
-                        .fontColor("FF0000").horizontalAlignment("center").bold().set()
-                    ws.style(tableIndex, 17).borderStyle(BorderSide.LEFT, "thin").bold().set()
-                }
-            }
+            ws.value(tableIndex, c4o5, getString(R.string.internal))
+            ws.value(tableIndex, c10o11, getString(R.string.external))
+            ws.range(tableIndex, c1o2, tableIndex ,c3o4).merge()
+            ws.range(tableIndex, c4o5, tableIndex ,c9o10).merge()
+            ws.range(tableIndex, c10o11, tableIndex ,c15o16).merge()
+            ws.range(tableIndex, c1o2, tableIndex + 1, c16o17).style()
+                .fillColor("d9fdd9").set()
+            ws.style(tableIndex, c4o5).borderStyle(BorderSide.LEFT, "medium")
+                .fontColor("006000").horizontalAlignment("center").bold().set()
+            ws.style(tableIndex, c10o11).borderStyle(BorderSide.LEFT, "medium")
+                .fontColor("FF0000").horizontalAlignment("center").bold().set()
+            ws.style(tableIndex, c16o17).borderStyle(BorderSide.LEFT, "medium").bold().set()
 
             // 2. Headline for the totals of Internal, External counts
             when (outPref) {
@@ -4038,16 +3979,16 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
 
                     ws.range(tableIndex + 1, 1, tableIndex + 1, 16)
                         .style().horizontalAlignment("center").bold()
-                        .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(tableIndex + 1, 4).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(tableIndex + 1, 10).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(tableIndex + 1, 16).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").set()
+                        .borderStyle(BorderSide.BOTTOM, "medium").set()
+                    ws.style(tableIndex + 1, 4).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").set()
+                    ws.style(tableIndex + 1, 10).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").set()
+                    ws.style(tableIndex + 1, 16).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").set()
                 }
 
-                else -> {
+                "sections_names" -> {
                     ws.value(tableIndex + 1, 2, getString(R.string.sumSpec))
                     ws.value(tableIndex + 1, 5, getString(R.string.countImagomfHint))
                     ws.value(tableIndex + 1, 6, getString(R.string.countImagomHint))
@@ -4064,182 +4005,129 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     ws.value(tableIndex + 1, 17, getString(R.string.hintTotal))
 
                     ws.range(tableIndex + 1, 2, tableIndex + 1, 17)
-                        .style().horizontalAlignment("center").bold()
-                        .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.range(tableIndex + 1, 2, tableIndex + 1, 17).style()
-                        .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(tableIndex + 1, 5).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(tableIndex + 1, 11).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").set()
-                    ws.style(tableIndex + 1, 17).borderStyle(BorderSide.LEFT, "thin")
-                        .borderStyle(BorderSide.BOTTOM, "thin").set()
+                        .style().horizontalAlignment("center").bold().set()
+                    ws.range(tableIndex + 1, 2, tableIndex + 1, 17)
+                        .style().borderStyle(BorderSide.BOTTOM, "medium").set()
+                    ws.style(tableIndex + 1, 2).horizontalAlignment("center").bold().set()
+                    ws.style(tableIndex + 1, 5).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").set()
+                    ws.style(tableIndex + 1, 11).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").set()
+                    ws.style(tableIndex + 1, 17).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").set()
+                }
+
+                else -> {
+                    // sections_codes
+                    ws.value(tableIndex + 1, 2, getString(R.string.sumSpec))
+                    ws.value(tableIndex + 1, 5, getString(R.string.countImagomfHint))
+                    ws.value(tableIndex + 1, 6, getString(R.string.countImagomHint))
+                    ws.value(tableIndex + 1, 7, getString(R.string.countImagofHint))
+                    ws.value(tableIndex + 1, 8, getString(R.string.countPupaHint))
+                    ws.value(tableIndex + 1, 9, getString(R.string.countLarvaHint))
+                    ws.value(tableIndex + 1, 10, getString(R.string.countOvoHint))
+                    ws.value(tableIndex + 1, 11, getString(R.string.countImagomfHint))
+                    ws.value(tableIndex + 1, 12, getString(R.string.countImagomHint))
+                    ws.value(tableIndex + 1, 13, getString(R.string.countImagofHint))
+                    ws.value(tableIndex + 1, 14, getString(R.string.countPupaHint))
+                    ws.value(tableIndex + 1, 15, getString(R.string.countLarvaHint))
+                    ws.value(tableIndex + 1, 16, getString(R.string.countOvoHint))
+                    ws.value(tableIndex + 1, 17, getString(R.string.hintTotal))
+
+                    ws.range(tableIndex + 1, 5, tableIndex + 1, 17)
+                        .style().horizontalAlignment("center").bold().set()
+                    ws.range(tableIndex + 1, 2, tableIndex + 1, 17)
+                        .style().borderStyle(BorderSide.BOTTOM, "medium").set()
+                    ws.style(tableIndex + 1, 2).horizontalAlignment("left").bold().set()
+                    ws.style(tableIndex + 1, 5).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").set()
+                    ws.style(tableIndex + 1, 11).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").set()
+                    ws.style(tableIndex + 1, 17).borderStyle(BorderSide.LEFT, "medium")
+                        .borderStyle(BorderSide.BOTTOM, "medium").set()
                 }
             }
 
             // Write totals for internal counts
-            when (outPref) {
-                "names", "codes" -> {
-                    ws.value(tableIndex + 2, 1, sumSpec)
-                    ws.value(tableIndex + 2, 3, getString(R.string.sumi))
-                    ws.value(tableIndex + 2, 4, summf)
-                    ws.value(tableIndex + 2, 5, summ)
-                    ws.value(tableIndex + 2, 6, sumf)
-                    ws.value(tableIndex + 2, 7, sump)
-                    ws.value(tableIndex + 2, 8, suml)
-                    ws.value(tableIndex + 2, 9, sumo)
-                    ws.value(tableIndex + 2, 16, totali)
+            ws.value(tableIndex + 2, c1o2, sumSpec)
+            ws.value(tableIndex + 2, c3o4, getString(R.string.sumi))
+            ws.value(tableIndex + 2, c4o5, summf)
+            ws.value(tableIndex + 2, c5o6, summ)
+            ws.value(tableIndex + 2, c6o7, sumf)
+            ws.value(tableIndex + 2, c7o8, sump)
+            ws.value(tableIndex + 2, c8o9, suml)
+            ws.value(tableIndex + 2, c9o10, sumo)
+            ws.value(tableIndex + 2, c16o17, totali)
 
-                    if (summf > 0)
-                        ws.style(tableIndex + 2, 4).fontColor("008000").bold().set() // green
-                    else
-                        ws.style(tableIndex + 2, 4).fontColor("00FFFFFF").set() // transparent
+            if (summf > 0)
+                ws.style(tableIndex + 2, c4o5).fontColor("008000").bold().set() // green
+            else
+                ws.style(tableIndex + 2, c4o5).fontColor("00FFFFFF").set() // transparent
 
-                    if (summ > 0) ws.style(tableIndex + 2, 5).fontColor("008000").bold().set()
-                    else ws.style(tableIndex + 2, 5).fontColor("00FFFFFF").set()
-                    if (sumf > 0) ws.style(tableIndex + 2, 6).fontColor("008000").bold().set()
-                    else ws.style(tableIndex + 2, 6).fontColor("00FFFFFF").set()
-                    if (sump > 0) ws.style(tableIndex + 2, 7).fontColor("008000").bold().set()
-                    else ws.style(tableIndex + 2, 7).fontColor("00FFFFFF").set()
-                    if (suml > 0) ws.style(tableIndex + 2, 8).fontColor("008000").bold().set()
-                    else ws.style(tableIndex + 2, 8).fontColor("00FFFFFF").set()
-                    if (sumo > 0) ws.style(tableIndex + 2, 9).fontColor("008000").bold().set()
-                    else ws.style(tableIndex + 2, 9).fontColor("00FFFFFF").set()
-                    ws.style(tableIndex + 2, 1).horizontalAlignment("center").bold().set()
-                    ws.style(tableIndex + 2, 3).horizontalAlignment("right").bold().set()
-                    ws.range(tableIndex + 2, 4, tableIndex + 2, 16).style()
-                        .horizontalAlignment("center").set()
-                    ws.style(tableIndex + 2, 4).borderStyle(BorderSide.LEFT, "thin").set()
-                    ws.style(tableIndex + 2, 10).borderStyle(BorderSide.LEFT, "thin").set()
-                    ws.style(tableIndex + 2, 16).bold().borderStyle(BorderSide.LEFT, "thin").set()
-                }
-
-                else -> {
-                    ws.value(tableIndex + 2, 2, sumSpec)
-                    ws.value(tableIndex + 2, 4, getString(R.string.sumi))
-                    ws.value(tableIndex + 2, 5, summf)
-                    ws.value(tableIndex + 2, 6, summ)
-                    ws.value(tableIndex + 2, 7, sumf)
-                    ws.value(tableIndex + 2, 8, sump)
-                    ws.value(tableIndex + 2, 9, suml)
-                    ws.value(tableIndex + 2, 10, sumo)
-                    ws.value(tableIndex + 2, 17, totali)
-
-                    if (summf > 0)
-                        ws.style(tableIndex + 2, 5).fontColor("008000").bold().set() // green
-                    else
-                        ws.style(tableIndex + 2, 5).fontColor("00FFFFFF").set() // transparent
-
-                    if (summ > 0) ws.style(tableIndex + 2, 6).fontColor("008000").bold().set()
-                    else ws.style(tableIndex + 2, 6).fontColor("00FFFFFF").set()
-                    if (sumf > 0) ws.style(tableIndex + 2, 7).fontColor("008000").bold().set()
-                    else ws.style(tableIndex + 2, 7).fontColor("00FFFFFF").set()
-                    if (sump > 0) ws.style(tableIndex + 2, 8).fontColor("008000").bold().set()
-                    else ws.style(tableIndex + 2, 8).fontColor("00FFFFFF").set()
-                    if (suml > 0) ws.style(tableIndex + 2, 9).fontColor("008000").bold().set()
-                    else ws.style(tableIndex + 2, 9).fontColor("00FFFFFF").set()
-                    if (sumo > 0) ws.style(tableIndex + 2, 10).fontColor("008000").bold().set()
-                    else ws.style(tableIndex + 2, 10).fontColor("00FFFFFF").set()
-                    ws.style(tableIndex + 2, 2).horizontalAlignment("center").bold().set()
-                    ws.style(tableIndex + 2, 4).horizontalAlignment("right").bold().set()
-                    ws.range(tableIndex + 2, 5, tableIndex + 2, 17).style()
-                        .horizontalAlignment("center").set()
-                    ws.style(tableIndex + 2, 5).borderStyle(BorderSide.LEFT, "thin").set()
-                    ws.style(tableIndex + 2, 11).borderStyle(BorderSide.LEFT, "thin").set()
-                    ws.style(tableIndex + 2, 17).bold().borderStyle(BorderSide.LEFT, "thin").set()
-                }
-            }
+            if (summ > 0) ws.style(tableIndex + 2, c5o6).fontColor("008000").bold().set()
+            else ws.style(tableIndex + 2, c5o6).fontColor("00FFFFFF").set()
+            if (sumf > 0) ws.style(tableIndex + 2, c6o7).fontColor("008000").bold().set()
+            else ws.style(tableIndex + 2, c6o7).fontColor("00FFFFFF").set()
+            if (sump > 0) ws.style(tableIndex + 2, c7o8).fontColor("008000").bold().set()
+            else ws.style(tableIndex + 2, c7o8).fontColor("00FFFFFF").set()
+            if (suml > 0) ws.style(tableIndex + 2, c8o9).fontColor("008000").bold().set()
+            else ws.style(tableIndex + 2, c8o9).fontColor("00FFFFFF").set()
+            if (sumo > 0) ws.style(tableIndex + 2, c9o10).fontColor("008000").bold().set()
+            else ws.style(tableIndex + 2, c9o10).fontColor("00FFFFFF").set()
+            ws.style(tableIndex + 2, c1o2).horizontalAlignment("center").bold().set()
+            ws.style(tableIndex + 2, c3o4).horizontalAlignment("right").bold().set()
+            ws.range(tableIndex + 2, c4o5, tableIndex + 2, c16o17).style()
+                .horizontalAlignment("center").set()
+            ws.style(tableIndex + 2, c4o5).borderStyle(BorderSide.LEFT, "medium").set()
+            ws.style(tableIndex + 2, c10o11).borderStyle(BorderSide.LEFT, "medium").set()
+            ws.style(tableIndex + 2, c16o17).bold().borderStyle(BorderSide.LEFT, "medium").set()
 
             // Write totals for external counts
-            when (outPref) {
-                "names", "codes" -> {
-                    ws.value(tableIndex + 3, 3, getString(R.string.sume))
-                    ws.value(tableIndex + 3, 10, summfe)
-                    ws.value(tableIndex + 3, 11, summe)
-                    ws.value(tableIndex + 3, 12, sumfe)
-                    ws.value(tableIndex + 3, 13, sumpe)
-                    ws.value(tableIndex + 3, 14, sumle)
-                    ws.value(tableIndex + 3, 15, sumoe)
-                    ws.value(tableIndex + 3, 16, totale)
+            ws.value(tableIndex + 3, c3o4, getString(R.string.sume))
+            ws.value(tableIndex + 3, c10o11, summfe)
+            ws.value(tableIndex + 3, c11o12, summe)
+            ws.value(tableIndex + 3, c12o13, sumfe)
+            ws.value(tableIndex + 3, c13o14, sumpe)
+            ws.value(tableIndex + 3, c14o15, sumle)
+            ws.value(tableIndex + 3, c15o16, sumoe)
+            ws.value(tableIndex + 3, c16o17, totale)
 
-                    ws.style(tableIndex + 3, 3).horizontalAlignment("right").bold().set()
-                    if (summfe > 0) ws.style(tableIndex + 3, 10).fontColor("FF0000").bold()
-                        .set() // rot
-                    else ws.style(tableIndex + 3, 10).fontColor("00FFFFFF").set() // transparent
-
-                    if (summe > 0) ws.style(tableIndex + 3, 11).fontColor("FF0000").bold().set()
-                    else ws.style(tableIndex + 3, 11).fontColor("00FFFFFF").set()
-                    if (sumfe > 0) ws.style(tableIndex + 3, 12).fontColor("FF0000").bold().set()
-                    else ws.style(tableIndex + 3, 12).fontColor("00FFFFFF").set()
-                    if (sumpe > 0) ws.style(tableIndex + 3, 13).fontColor("FF0000").bold().set()
-                    else ws.style(tableIndex + 3, 13).fontColor("00FFFFFF").set()
-                    if (sumle > 0) ws.style(tableIndex + 3, 14).fontColor("FF0000").bold().set()
-                    else ws.style(tableIndex + 3, 14).fontColor("00FFFFFF").set()
-                    if (sumoe > 0) ws.style(tableIndex + 3, 15).fontColor("FF0000").bold().set()
-                    else ws.style(tableIndex + 3, 15).fontColor("00FFFFFF").set()
-                    ws.range(tableIndex + 3, 4, tableIndex + 2, 16).style()
-                        .horizontalAlignment("center").set()
-                    ws.style(tableIndex + 3, 4).borderStyle(BorderSide.LEFT, "thin").set()
-                    ws.style(tableIndex + 3, 10).borderStyle(BorderSide.LEFT, "thin").set()
-                    ws.style(tableIndex + 3, 16).bold().borderStyle(BorderSide.LEFT, "thin").set()
-                }
-
-                else -> {
-                    ws.value(tableIndex + 3, 4, getString(R.string.sume))
-                    ws.value(tableIndex + 3, 11, summfe)
-                    ws.value(tableIndex + 3, 12, summe)
-                    ws.value(tableIndex + 3, 13, sumfe)
-                    ws.value(tableIndex + 3, 14, sumpe)
-                    ws.value(tableIndex + 3, 15, sumle)
-                    ws.value(tableIndex + 3, 16, sumoe)
-                    ws.value(tableIndex + 3, 17, totale)
-
-                    ws.style(tableIndex + 3, 4).horizontalAlignment("right").bold().set()
-                    if (summfe > 0) ws.style(tableIndex + 3, 11).fontColor("FF0000").bold()
-                        .set() // rot
-                    else ws.style(tableIndex + 3, 11).fontColor("00FFFFFF").set() // transparent
-
-                    if (summe > 0) ws.style(tableIndex + 3, 12).fontColor("FF0000").bold().set()
-                    else ws.style(tableIndex + 3, 12).fontColor("00FFFFFF").set()
-                    if (sumfe > 0) ws.style(tableIndex + 3, 13).fontColor("FF0000").bold().set()
-                    else ws.style(tableIndex + 3, 13).fontColor("00FFFFFF").set()
-                    if (sumpe > 0) ws.style(tableIndex + 3, 14).fontColor("FF0000").bold().set()
-                    else ws.style(tableIndex + 3, 14).fontColor("00FFFFFF").set()
-                    if (sumle > 0) ws.style(tableIndex + 3, 15).fontColor("FF0000").bold().set()
-                    else ws.style(tableIndex + 3, 15).fontColor("00FFFFFF").set()
-                    if (sumoe > 0) ws.style(tableIndex + 3, 16).fontColor("FF0000").bold().set()
-                    else ws.style(tableIndex + 3, 16).fontColor("00FFFFFF").set()
-                    ws.range(tableIndex + 3, 5, tableIndex + 2, 17).style()
-                        .horizontalAlignment("center").set()
-                    ws.style(tableIndex + 3, 5).borderStyle(BorderSide.LEFT, "thin").set()
-                    ws.style(tableIndex + 3, 11).borderStyle(BorderSide.LEFT, "thin").set()
-                    ws.style(tableIndex + 3, 17).bold().borderStyle(BorderSide.LEFT, "thin").set()
-                }
-            }
+            ws.style(tableIndex + 3, c3o4).horizontalAlignment("right").bold().set()
+            if (summfe > 0) ws.style(tableIndex + 3, c10o11).fontColor("FF0000").bold()
+                .set() // rot
+            else ws.style(tableIndex + 3, c10o11).fontColor("00FFFFFF").set() // transparent
+            if (summe > 0) ws.style(tableIndex + 3, c11o12).fontColor("FF0000").bold().set()
+            else ws.style(tableIndex + 3, c11o12).fontColor("00FFFFFF").set()
+            if (sumfe > 0) ws.style(tableIndex + 3, c12o13).fontColor("FF0000").bold().set()
+            else ws.style(tableIndex + 3, c12o13).fontColor("00FFFFFF").set()
+            if (sumpe > 0) ws.style(tableIndex + 3, c13o14).fontColor("FF0000").bold().set()
+            else ws.style(tableIndex + 3, c13o14).fontColor("00FFFFFF").set()
+            if (sumle > 0) ws.style(tableIndex + 3, c14o15).fontColor("FF0000").bold().set()
+            else ws.style(tableIndex + 3, c14o15).fontColor("00FFFFFF").set()
+            if (sumoe > 0) ws.style(tableIndex + 3, c15o16).fontColor("FF0000").bold().set()
+            else ws.style(tableIndex + 3, c15o16).fontColor("00FFFFFF").set()
+            ws.range(tableIndex + 3, c4o5, tableIndex + 2, c16o17).style()
+                .horizontalAlignment("center").set()
+            ws.style(tableIndex + 3, c4o5).borderStyle(BorderSide.LEFT, "medium").set()
+            ws.style(tableIndex + 3, c10o11).borderStyle(BorderSide.LEFT, "medium").set()
+            ws.style(tableIndex + 3, c16o17).bold().borderStyle(BorderSide.LEFT, "medium")
+                .set()
 
             // Write overall totals
-            when (outPref) {
-                "names", "codes" -> {
-                    ws.value(tableIndex + 4, 3, getString(R.string.sum_total))
-                    ws.value(tableIndex + 4, 16, total)
-                    ws.style(tableIndex + 4, 3).horizontalAlignment("right").bold().set()
-                    ws.style(tableIndex + 4, 16).horizontalAlignment("center").set()
-                    ws.style(tableIndex + 4, 4).borderStyle(BorderSide.LEFT, "thin").set()
-                    ws.style(tableIndex + 4, 10).borderStyle(BorderSide.LEFT, "thin").set()
-                    ws.style(tableIndex + 4, 16).bold().borderStyle(BorderSide.LEFT, "thin").set()
-                }
-
-                else -> {
-                    ws.value(tableIndex + 4, 4, getString(R.string.sum_total))
-                    ws.value(tableIndex + 4, 17, total)
-                    ws.style(tableIndex + 4, 4).horizontalAlignment("right").bold().set()
-                    ws.style(tableIndex + 4, 17).horizontalAlignment("center").set()
-                    ws.style(tableIndex + 4, 5).borderStyle(BorderSide.LEFT, "thin").set()
-                    ws.style(tableIndex + 4, 11).borderStyle(BorderSide.LEFT, "thin").set()
-                    ws.style(tableIndex + 4, 17).bold().borderStyle(BorderSide.LEFT, "thin").set()
-                }
-            }
+            ws.value(tableIndex + 4, c3o4, getString(R.string.sum_total))
+            ws.value(tableIndex + 4, c16o17, total)
+            ws.style(tableIndex + 4, c3o4).horizontalAlignment("right").bold().set()
+            ws.style(tableIndex + 4, c16o17).horizontalAlignment("center").set()
+            ws.style(tableIndex + 4, c4o5).borderStyle(BorderSide.LEFT, "medium").set()
+            ws.style(tableIndex + 4, c10o11).borderStyle(BorderSide.LEFT, "medium").set()
+            ws.style(tableIndex + 4, c16o17).bold().borderStyle(BorderSide.LEFT, "medium").set()
             // End of totals table
+
+            // Merge empty line columns to suppress grid
+            ws.range(2, 0, 2, c16o17).merge()
+            ws.range(6, 0, 6, c16o17).merge()
+            ws.range(lineAfterTable, 0, lineAfterTable, c16o17).merge()
+            ws.range(tableIndex + 5, 0, tableIndex + 5, c16o17).merge()
 
             // Export the purged db as xlsx
             try {
@@ -4253,6 +4141,9 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     fromHtml("<font color='red'><b>$msg</b></font>"),
                     LENGTH_LONG
                 ).show()
+
+                if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
+                    Log.e(TAG, "4146, xlsx write external failed")
             }
             dbHelper!!.close()
         }

@@ -18,7 +18,7 @@
 
      German strings
 
-     Last edited 2026-11-27
+     Last edited 2026-12-13
 ************************************************************************************************ -->
 
 <resources>
@@ -32,7 +32,7 @@
     <string name="cancelButton">Abbrechen</string>
     <string name="yesButton">Ja</string>
     <string name="changeLogTitle">App-Info</string>
-    <string name="code_spec">Spezies Code</string>
+    <string name="code_spec">Spezies-Code</string>
     <string name="confirmDBImport">Wollen Sie wirklich eine DB importieren? Ihre aktuellen Daten werden überschrieben!\n\nAchtung! Bei älterer Dateiversion anschließend unter „Einstellungen“ überprüfen, ob die korrekte Datensprache eingestellt ist.</string>
     <string name="confirmBasicDBImport">Wollen Sie wirklich eine Basis-DB importieren? Ihre aktuellen Daten werden überschrieben!\n\nAchtung! Bei älterer Dateiversion anschließend unter „Einstellungen“ überprüfen, ob die korrekte Datensprache eingestellt ist.</string>
     <string name="confirmGPSDelete">Wollen Sie wirklich die Track-Daten löschen?</string>

@@ -2,7 +2,7 @@
 
 #### TransektCount Copyright © 2016-2026, Wilhelm Stein
 
-#### Version 5.1.7 (2026-12-05)
+#### Version 5.1.7 (2026-12-13)
 - Code improvements
 - Fixed: The “Show Results” option no longer displays incorrect results when “Sort by Name” is selected.
 - Fix and design improvements for the XLSX table layout: For rows with a gray background, the gray did not extend all the way to the last column in some sorting modes
