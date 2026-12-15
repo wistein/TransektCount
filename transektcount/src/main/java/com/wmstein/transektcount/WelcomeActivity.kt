@@ -3166,8 +3166,10 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         ws.paperSize(PaperSize.A4_PAPER)
         ws.pageOrientation("landscape")
 
-        //  The freezePane topRows value is set to the row beneath the metadata
+        //  The screen layout: topRows value is set to the row beneath the metadata
         ws.freezePane(0, 9) // Fixed (columns 0, lines 9) when scrolling
+
+        // The print layout: fixed (column 0, lines 8)
         ws.repeatRows(0, 8) // Fixed column 0, lines 8,  for printing
         ws.firstPageNumber(1)
         ws.footer("&P / &N", Position.CENTER)
@@ -4143,7 +4145,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 ).show()
 
                 if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                    Log.e(TAG, "4146, xlsx write external failed")
+                    Log.e(TAG, "4148, xlsx write external failed")
             }
             dbHelper!!.close()
         }
@@ -4394,6 +4396,9 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
 
     // Clear all relevant DB values, reset to basic DB
     private fun resetToBasisDb() {
+        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
+            Log.i(TAG, "4400, resetToBasisDb")
+
         // Confirm dialogue before anything else takes place
         val builder = AlertDialog.Builder(this)
         builder.setIcon(R.drawable.ic_dialog_question)
@@ -4425,6 +4430,9 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // Clear DB values for basic DB
     @SuppressLint("LongLogTag")
     private fun clearDBValues(): Boolean {
+        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
+            Log.i(TAG, "4434, clearDBValues")
+
         // Clear values in DB
         dbHelper = DbHelper(this)
         database = dbHelper!!.writableDatabase
